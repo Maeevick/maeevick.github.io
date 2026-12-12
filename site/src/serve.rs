@@ -57,4 +57,20 @@ mod tests {
         assert_eq!(status, StatusCode::NOT_FOUND);
         assert_eq!(body, NOT_FOUND_PAGE);
     }
+
+    #[tokio::test]
+    async fn a_visitor_typing_a_folder_without_its_slash_is_sent_to_the_slash_form() {
+        let root = built_site();
+        let request = Request::get("/vault/ai-agents-safety-review")
+            .body(Body::empty())
+            .unwrap();
+
+        let response = static_site(root.path()).oneshot(request).await.unwrap();
+
+        assert!(response.status().is_redirection());
+        assert_eq!(
+            response.headers()["location"],
+            "/vault/ai-agents-safety-review/"
+        );
+    }
 }
