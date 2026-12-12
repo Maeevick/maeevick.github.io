@@ -36,4 +36,18 @@ mod tests {
         assert!(!page.contains("<script"));
         assert!(page.ends_with("</body></html>"));
     }
+
+    #[test]
+    fn a_page_without_islands_keeps_no_hydration_marker() {
+        let generated = generated_page(
+            "<!><!--HEAD--><title>AI Agents Safety Review</title>",
+            "<p>Tier 1<!> · Essential</p>",
+        );
+
+        let page = finalize_page(&generated);
+
+        assert!(!page.contains("<!>"));
+        assert!(!page.contains("<!--HEAD-->"));
+        assert!(page.contains("<p>Tier 1 · Essential</p>"));
+    }
 }
