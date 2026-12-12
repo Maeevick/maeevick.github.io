@@ -1,14 +1,28 @@
+use std::fs;
 use std::io;
 use std::path::Path;
 
-pub fn finalize_built_site(_root: &Path) -> io::Result<()> {
+use crate::finalize::finalize_page;
+
+pub fn finalize_built_site(root: &Path) -> io::Result<()> {
+    for entry in fs::read_dir(root)? {
+        let path = entry?.path();
+        if path.is_dir() {
+            finalize_built_site(&path)?;
+        } else if path
+            .extension()
+            .is_some_and(|extension| extension == "html")
+        {
+            let generated = fs::read_to_string(&path)?;
+            fs::write(&path, finalize_page(&generated))?;
+        }
+    }
     Ok(())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::fs;
 
     const GENERATED_PAGE: &str = r#"<!DOCTYPE html><html lang="en"><head><!--HEAD--></head><body><h1>Safely.</h1></body></html><script nonce="n">__INCOMPLETE_CHUNKS=[];</script>"#;
     const FINALIZED_PAGE: &str =
