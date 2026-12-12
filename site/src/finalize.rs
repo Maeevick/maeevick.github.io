@@ -1,0 +1,29 @@
+pub fn finalize_page(generated: &str) -> String {
+    generated.to_string()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const BOOTSTRAP: &str = r#"<script nonce="AWI5yOilIaYsTbUHzMGnNg">__RESOLVED_RESOURCES=[];__SERIALIZED_ERRORS=[];__PENDING_RESOURCES=[];__RESOURCE_RESOLVERS=[];</script><script nonce="AWI5yOilIaYsTbUHzMGnNg">__INCOMPLETE_CHUNKS=[];</script>"#;
+
+    fn generated_page(head: &str, body: &str) -> String {
+        format!(
+            r#"<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{head}</head><body>{body}</body></html>{BOOTSTRAP}"#
+        )
+    }
+
+    #[test]
+    fn a_page_without_islands_ships_no_script() {
+        let generated = generated_page(
+            "<!><!--HEAD--><title>AI Agents Safety Review</title>",
+            "<h1>AI in production. Safely.</h1>",
+        );
+
+        let page = finalize_page(&generated);
+
+        assert!(!page.contains("<script"));
+        assert!(page.ends_with("</body></html>"));
+    }
+}
