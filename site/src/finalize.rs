@@ -1,8 +1,11 @@
 const DOCUMENT_END: &str = "</html>";
+const HYDRATION_MARKERS: [&str; 2] = ["<!>", "<!--HEAD-->"];
 
 pub fn finalize_page(generated: &str) -> String {
     let (document, _hydration_bootstrap) = split_hydration_bootstrap(generated);
-    document.to_string()
+    HYDRATION_MARKERS
+        .iter()
+        .fold(document.to_string(), |page, marker| page.replace(marker, ""))
 }
 
 fn split_hydration_bootstrap(generated: &str) -> (&str, &str) {
