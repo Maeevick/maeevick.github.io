@@ -1,0 +1,35 @@
+use leptos::prelude::*;
+use leptos_meta::{Html, Title};
+
+use crate::layout::{SiteFooter, SiteHeader};
+use crate::links;
+
+#[derive(Clone, Copy, PartialEq)]
+pub enum Lang {
+    En,
+    Fr,
+}
+
+#[component]
+pub fn HomePlaceholder(lang: Lang) -> impl IntoView {
+    let (code, note) = match lang {
+        Lang::En => (
+            "en",
+            "[Placeholder] The home page comes in step 5 of the rework.",
+        ),
+        Lang::Fr => ("fr", "[Brouillon] Version française à venir."),
+    };
+    view! {
+        <Html attr:lang=code />
+        <Title text="maeevick.com" />
+        <SiteHeader />
+        <main id="main" class="mx-auto flex max-w-page flex-col gap-5 px-6 py-20">
+            <h1 class="text-display font-bold">
+                "AI in production. " <span class="text-workshop">"Safely."</span>
+            </h1>
+            <p class="text-muted">{note}</p>
+            <a href=links::OFFER class="self-start py-2.5 font-bold text-workshop">"AI Agents Safety Review →"</a>
+        </main>
+        <SiteFooter />
+    }
+}
