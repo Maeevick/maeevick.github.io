@@ -1,5 +1,6 @@
 TAILWIND_VERSION := v4.3.5
 SITE_ROOT := target/site
+DIST := target/dist
 ADDRESS ?= 127.0.0.1:8080
 SITE := ./target/release/site
 
@@ -17,12 +18,14 @@ dev: ## Edit with live reload (renders on request, not the deployed files)
 build: ## Build the server binary, the islands' wasm and the css, optimised
 	cargo leptos build --release
 
-dist: build ## Generate and finalize the static site in target/site
+dist: build ## Generate and finalize the static site, published in target/dist
 	$(SITE) generate
-	rm -f $(SITE_ROOT)/pkg/*.d.ts
+	rm -rf $(DIST)
+	cp -R $(SITE_ROOT) $(DIST)
+	rm -f $(DIST)/pkg/*.d.ts
 
-serve: ## Serve target/site like github pages, at ADDRESS
-	$(SITE) serve $(SITE_ROOT) $(ADDRESS)
+serve: ## Serve target/dist like github pages, at ADDRESS
+	$(SITE) serve $(DIST) $(ADDRESS)
 
 preview: dist serve ## Build the static site, then serve it
 
