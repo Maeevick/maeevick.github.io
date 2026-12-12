@@ -1,10 +1,13 @@
 use std::path::Path;
 
 use axum::Router;
-use tower_http::services::ServeDir;
+use tower_http::services::{ServeDir, ServeFile};
+
+const NOT_FOUND_PAGE: &str = "404.html";
 
 pub fn static_site(root: &Path) -> Router {
-    Router::new().fallback_service(ServeDir::new(root))
+    let files = ServeDir::new(root).not_found_service(ServeFile::new(root.join(NOT_FOUND_PAGE)));
+    Router::new().fallback_service(files)
 }
 
 #[cfg(test)]
@@ -38,11 +41,8 @@ mod tests {
     async fn a_visitor_reads_a_built_page_at_its_folder_path() {
         let root = built_site();
 
-        let (status, body) = visit(
-            static_site(root.path()),
-            "/vault/ai-agents-safety-review/",
-        )
-        .await;
+        let (status, body) =
+            visit(static_site(root.path()), "/vault/ai-agents-safety-review/").await;
 
         assert_eq!(status, StatusCode::OK);
         assert_eq!(body, OFFER_PAGE);
