@@ -371,7 +371,7 @@ const ANSWER: &str = "mt-2.5 text-note text-text-soft";
 fn Question(question: &'static str, children: Children) -> impl IntoView {
     view! {
         <details class="border-b border-border pb-3.5">
-            <summary class="flex min-h-11 items-center font-bold">{question}</summary>
+            <summary class="min-h-11 py-2.5 font-bold">{question}</summary>
             {children()}
         </details>
     }
