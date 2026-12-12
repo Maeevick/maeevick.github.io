@@ -53,4 +53,17 @@ mod tests {
         assert!(!page.contains("<!--HEAD-->"));
         assert!(page.contains("<p>Tier 1 · Essential</p>"));
     }
+
+    #[test]
+    fn a_page_with_an_island_keeps_its_markers_and_bootstraps_inside_the_body() {
+        let generated = generated_page(
+            "<!--HEAD--><title>Play</title>",
+            r#"<leptos-island data-component="ClickCounter_1"><button>clicked <!>0<!> times</button></leptos-island>"#,
+        );
+
+        let page = finalize_page(&generated);
+
+        assert!(page.contains("clicked <!>0<!> times"));
+        assert!(page.ends_with(&format!("{BOOTSTRAP}</body></html>")));
+    }
 }
