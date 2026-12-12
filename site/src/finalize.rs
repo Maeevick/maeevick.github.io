@@ -27,10 +27,10 @@ fn without_hydration_markers(document: &str) -> String {
 }
 
 fn split_hydration_bootstrap(generated: &str) -> (&str, &str) {
-    match generated.rfind(DOCUMENT_END) {
-        Some(start) => generated.split_at(start + DOCUMENT_END.len()),
-        None => (generated, ""),
-    }
+    let document_end = generated
+        .rfind(DOCUMENT_END)
+        .map_or(generated.len(), |start| start + DOCUMENT_END.len());
+    generated.split_at(document_end)
 }
 
 #[cfg(test)]
