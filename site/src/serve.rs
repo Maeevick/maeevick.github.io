@@ -6,7 +6,9 @@ use tower_http::services::{ServeDir, ServeFile};
 const NOT_FOUND_PAGE: &str = "404.html";
 
 pub fn static_site(root: &Path) -> Router {
-    let files = ServeDir::new(root).not_found_service(ServeFile::new(root.join(NOT_FOUND_PAGE)));
+    let files = ServeDir::new(root)
+        .append_index_html_on_directories(true)
+        .not_found_service(ServeFile::new(root.join(NOT_FOUND_PAGE)));
     Router::new().fallback_service(files)
 }
 
