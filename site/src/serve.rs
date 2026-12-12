@@ -15,12 +15,14 @@ mod tests {
     use tower::ServiceExt;
 
     const OFFER_PAGE: &str = "<h1>AI in production. Safely.</h1>";
+    const NOT_FOUND_PAGE: &str = "<h1>Page not found</h1>";
 
     fn built_site() -> tempfile::TempDir {
         let root = tempfile::tempdir().unwrap();
         let offer = root.path().join("vault/ai-agents-safety-review");
         std::fs::create_dir_all(&offer).unwrap();
         std::fs::write(offer.join("index.html"), OFFER_PAGE).unwrap();
+        std::fs::write(root.path().join("404.html"), NOT_FOUND_PAGE).unwrap();
         root
     }
 
@@ -44,5 +46,15 @@ mod tests {
 
         assert_eq!(status, StatusCode::OK);
         assert_eq!(body, OFFER_PAGE);
+    }
+
+    #[tokio::test]
+    async fn a_visitor_on_an_old_url_reads_the_not_found_page_with_a_404_status() {
+        let root = built_site();
+
+        let (status, body) = visit(static_site(root.path()), "/trix-lab/hello-trix/").await;
+
+        assert_eq!(status, StatusCode::NOT_FOUND);
+        assert_eq!(body, NOT_FOUND_PAGE);
     }
 }
