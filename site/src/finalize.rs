@@ -1,11 +1,29 @@
 const DOCUMENT_END: &str = "</html>";
+const BODY_END: &str = "</body></html>";
+const ISLAND: &str = "<leptos-island";
 const HYDRATION_MARKERS: [&str; 2] = ["<!>", "<!--HEAD-->"];
 
 pub fn finalize_page(generated: &str) -> String {
-    let (document, _hydration_bootstrap) = split_hydration_bootstrap(generated);
+    let (document, hydration_bootstrap) = split_hydration_bootstrap(generated);
+    if document.contains(ISLAND) {
+        bootstrap_inside_the_body(document, hydration_bootstrap)
+    } else {
+        without_hydration_markers(document)
+    }
+}
+
+fn bootstrap_inside_the_body(document: &str, hydration_bootstrap: &str) -> String {
+    let body_end = document.rfind(BODY_END).unwrap_or(document.len());
+    let (body, closing_tags) = document.split_at(body_end);
+    format!("{body}{hydration_bootstrap}{closing_tags}")
+}
+
+fn without_hydration_markers(document: &str) -> String {
     HYDRATION_MARKERS
         .iter()
-        .fold(document.to_string(), |page, marker| page.replace(marker, ""))
+        .fold(document.to_string(), |page, marker| {
+            page.replace(marker, "")
+        })
 }
 
 fn split_hydration_bootstrap(generated: &str) -> (&str, &str) {
