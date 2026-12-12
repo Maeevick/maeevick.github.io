@@ -1,5 +1,15 @@
+const DOCUMENT_END: &str = "</html>";
+
 pub fn finalize_page(generated: &str) -> String {
-    generated.to_string()
+    let (document, _hydration_bootstrap) = split_hydration_bootstrap(generated);
+    document.to_string()
+}
+
+fn split_hydration_bootstrap(generated: &str) -> (&str, &str) {
+    match generated.rfind(DOCUMENT_END) {
+        Some(start) => generated.split_at(start + DOCUMENT_END.len()),
+        None => (generated, ""),
+    }
 }
 
 #[cfg(test)]
