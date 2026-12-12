@@ -1,0 +1,62 @@
+use leptos::prelude::*;
+use leptos_meta::{MetaTags, Stylesheet, provide_meta_context};
+use leptos_router::{
+    SsrMode,
+    components::{Route, Router, Routes},
+    path,
+    static_routes::StaticRoute,
+};
+
+use crate::pages::home::{HomePlaceholder, Lang};
+use crate::pages::not_found::NotFoundPage;
+use crate::pages::offer::OfferPage;
+
+pub fn shell(_options: LeptosOptions) -> impl IntoView {
+    view! {
+        <!DOCTYPE html>
+        <html>
+            <head>
+                <meta charset="utf-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1" />
+                <link rel="preload" href="/fonts/SpaceMono-Regular.woff2" r#as="font" r#type="font/woff2" crossorigin="" />
+                <link rel="icon" href="/favicon.ico" />
+                <MetaTags />
+            </head>
+            <body>
+                <App />
+            </body>
+        </html>
+    }
+}
+
+#[component]
+pub fn App() -> impl IntoView {
+    provide_meta_context();
+    view! {
+        <Stylesheet href="/pkg/site.css" />
+        <Router>
+            <Routes fallback=NotFoundPage>
+                <Route
+                    path=path!("/")
+                    view=|| view! { <HomePlaceholder lang=Lang::En /> }
+                    ssr=SsrMode::Static(StaticRoute::new())
+                />
+                <Route
+                    path=path!("/fr/")
+                    view=|| view! { <HomePlaceholder lang=Lang::Fr /> }
+                    ssr=SsrMode::Static(StaticRoute::new())
+                />
+                <Route
+                    path=path!("/vault/ai-agents-safety-review/")
+                    view=OfferPage
+                    ssr=SsrMode::Static(StaticRoute::new())
+                />
+                <Route
+                    path=path!("/404")
+                    view=NotFoundPage
+                    ssr=SsrMode::Static(StaticRoute::new())
+                />
+            </Routes>
+        </Router>
+    }
+}
