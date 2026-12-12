@@ -1,9 +1,10 @@
 use std::path::Path;
 
 use axum::Router;
+use tower_http::services::ServeDir;
 
-pub fn static_site(_root: &Path) -> Router {
-    Router::new()
+pub fn static_site(root: &Path) -> Router {
+    Router::new().fallback_service(ServeDir::new(root))
 }
 
 #[cfg(test)]
