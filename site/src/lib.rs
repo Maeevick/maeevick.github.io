@@ -1,4 +1,5 @@
 pub mod app;
+pub mod built_site;
 pub mod finalize;
 pub mod layout;
 pub mod links;
