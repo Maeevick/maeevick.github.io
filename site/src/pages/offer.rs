@@ -358,4 +358,14 @@ mod tests {
             french.contains(r#"href="/vault/ai-agents-safety-review/" hreflang="en" lang="en""#)
         );
     }
+
+    #[test]
+    fn the_french_offer_keeps_its_slogan_in_english_marked_as_english() {
+        let page = rendered_offer_page_in(Lang::Fr);
+
+        let slogan_start = page.find(r#"<div lang="en""#).expect("an english part");
+        let slogan = &page[slogan_start..];
+        assert!(slogan.contains("AI in production. "));
+        assert!(slogan.contains("Harnessing your AI agents - secure, reliable, efficient."));
+    }
 }
