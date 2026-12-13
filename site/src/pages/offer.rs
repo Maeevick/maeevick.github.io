@@ -3,7 +3,7 @@ use leptos_meta::{Html, Link, Meta, Title};
 
 use crate::i18n::Lang;
 use crate::i18n::Twins;
-use crate::layout::{BookingLink, SiteFooter, SiteHeader};
+use crate::layout::{BookingLink, SiteFooter, SiteHeader, SocialMeta};
 use crate::links;
 use crate::pages::offer_copy::{FaqCopy, OfferCopy, TierCopy};
 
@@ -26,6 +26,12 @@ pub fn OfferPage(lang: Lang, twins: Twins) -> impl IntoView {
         <Html attr:lang=lang.code() />
         <Title text="maeevick.com - AI Agents Safety Review" />
         <Meta name="description" content=copy.meta_description />
+        <SocialMeta
+            lang
+            title="AI in production. Safely. - AI Agents Safety Review"
+            description=copy.meta_description
+            path=copy.path
+        />
         <Link rel="canonical" href=format!("{SITE}{}", copy.path) />
         <SiteHeader lang twins=Some(twins) />
         <main id="main">

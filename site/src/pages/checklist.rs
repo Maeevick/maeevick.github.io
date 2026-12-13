@@ -2,7 +2,7 @@ use leptos::prelude::*;
 use leptos_meta::{Html, Link, Meta, Title};
 
 use crate::i18n::Lang;
-use crate::layout::{SiteFooter, SiteHeader};
+use crate::layout::{SiteFooter, SiteHeader, SocialMeta};
 use crate::links;
 use crate::pages::checklist_copy::{
     BLOCKS, Check, DATE, DATE_LABEL, FIX_FIRST, NOT_ENOUGH, PDF, PROMPT, Part, SCORES, SOURCES,
@@ -23,6 +23,12 @@ pub fn ChecklistPage() -> impl IntoView {
             content="24 checks · 45 minutes · no technical skills needed. Close, for free, the gaps most companies leave open with their AI assistants and agents."
         />
         <Link rel="canonical" href=format!("https://www.maeevick.com{}", links::CHECKLIST) />
+        <SocialMeta
+            lang=Lang::En
+            title="AI Agents Safety - Founder Checklist v0.1"
+            description="24 checks · 45 minutes · no technical skills needed. Close, for free, the gaps most companies leave open with their AI assistants and agents."
+            path=links::CHECKLIST
+        />
         <SiteHeader lang=Lang::En twins=None />
         <main id="main" class="mx-auto flex max-w-prose flex-col gap-5 px-6 pt-14 pb-18">
             <Heading />
