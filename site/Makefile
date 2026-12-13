@@ -75,8 +75,8 @@ audit: $(TOOLS_BIN)/cargo-deny ## Fail on advisories, licences, bans and sources
 	cargo deny --locked check
 	cd ci && npm audit --audit-level=high
 
-html: ## Fail on invalid html in the built site (needs ci-node and java)
-	java -jar "$$(cd ci && node -p "require('vnu-jar')")" --errors-only --skip-non-html $(DIST)
+html: ## Fail on invalid html in the built site (needs ci-node)
+	ci/node_modules/.bin/html-validate --config ci/.htmlvalidate.json '$(DIST)/**/*.html'
 
 links: $(TOOLS_BIN)/lychee ## Fail on a broken internal link in the built site
 	lychee --offline --no-progress --root-dir "$(abspath $(DIST))" '$(DIST)/**/*.html'
