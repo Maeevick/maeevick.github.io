@@ -15,8 +15,8 @@ pub fn NotFoundPage() -> impl IntoView {
         <main id="main" class="mx-auto flex max-w-prose flex-col gap-5 px-6 py-20">
             <h1 class="text-section font-bold">"404 - Lost in the archives"</h1>
             <p class="text-text-soft">
-                "Grimble, our archivist goblin, filed this page somewhere very logical. Only he knows where "
-                <span class="text-muted">"(he calls it a classification system)"</span>
+                "Grimble filed this page somewhere very logical. Only he knows where "
+                <span class="text-muted">"(he calls it an archivistic classification system)"</span>
                 "."
             </p>
             <p class="text-text-soft">
@@ -42,14 +42,6 @@ pub fn NotFoundPage() -> impl IntoView {
             >
                 "Back to the home page"
             </a>
-            <p lang="fr" class="mt-4 border-t border-border pt-4 text-text-soft">
-                "Page introuvable\u{a0}: Grimble l'a rangée quelque part "
-                <span class="text-muted">"(il appelle ça un système de classement)"</span>
-                ". "
-                <a href="/fr/" hreflang="fr" lang="fr" class="font-bold text-workshop">
-                    "Retour à l'accueil"
-                </a>
-            </p>
         </main>
         <SiteFooter lang=Lang::En />
     }
