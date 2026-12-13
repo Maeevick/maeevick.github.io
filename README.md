@@ -14,7 +14,7 @@ site/              the website: Leptos 0.8 (islands), Tailwind CSS v4, generated
   src/             pages, layout, post-processing of the generated pages, the local static server
   style/           Tailwind entry and design tokens
   assets/          fonts (Space Mono, SIL OFL), images, favicon, the checklist PDF
-  ci/              browser-side checkers for CI: Lighthouse, the Nu HTML validator (npm lockfile)
+  ci/              browser-side checkers for CI: Lighthouse, html-validate (npm lockfile)
 grimble-running/   Rust + Bevy game, built to WebAssembly
 trix-blasting/     Rust + Bevy game, built to WebAssembly
 tools.mk           CI tools pinned by version and SHA-256
