@@ -108,8 +108,10 @@ pub fn SiteFooter(lang: Lang) -> impl IntoView {
                         </ExternalLink>
                     </li>
                 </ul>
-                <p>{copy.built_with}</p>
-                <p>{copy.licences}</p>
+                <div class="flex flex-col gap-1 sm:items-end">
+                    <p>{copy.built_with}</p>
+                    <p>{copy.licences}</p>
+                </div>
             </div>
         </footer>
     }
