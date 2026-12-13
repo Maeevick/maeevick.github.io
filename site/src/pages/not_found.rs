@@ -20,3 +20,19 @@ pub fn NotFoundPage() -> impl IntoView {
         <SiteFooter lang=Lang::En />
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_not_found_page_leads_home_in_english_and_in_french() {
+        let page = Owner::new().with(|| {
+            leptos_meta::provide_meta_context();
+            view! { <NotFoundPage /> }.to_html()
+        });
+
+        assert!(page.contains(r#"href="/" class="#));
+        assert!(page.contains(r#"href="/fr/" hreflang="fr" lang="fr" class="#));
+    }
+}
