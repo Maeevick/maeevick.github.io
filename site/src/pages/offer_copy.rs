@@ -6,7 +6,7 @@ pub struct OfferCopy {
     pub pitch: &'static str,
     pub book_call: &'static str,
     pub get_checklist: &'static str,
-    pub no_tracking: &'static str,
+    pub illustration_alt: &'static str,
     pub familiar_title: &'static str,
     pub quotes: [&'static str; 3],
     pub familiar_close: &'static str,
@@ -71,7 +71,7 @@ static EN: OfferCopy = OfferCopy {
     pitch: "An independent review of the AI agents your team already uses: what they can reach, what they can break, and how to fix it. From 3,000 € excl. VAT, one week, fully remote.",
     book_call: "Book a 30-min scoping call",
     get_checklist: "Get the free checklist",
-    no_tracking: " · plain link, no tracking",
+    illustration_alt: "A hand-drawn goblin in goggles, hacking on a laptop next to a rubber duck and a stack of books reading code, build, break, repeat",
     familiar_title: "Sounds familiar?",
     quotes: [
         "\"My developers create more and more issues in the product, and they say it's due to AI.\"",
@@ -229,7 +229,7 @@ static FR: OfferCopy = OfferCopy {
     pitch: "Une revue indépendante des agents IA que votre équipe utilise déjà\u{a0}: ce qu'ils peuvent atteindre, ce qu'ils peuvent casser, et comment corriger. À partir de 3\u{a0}000\u{a0}€ HT, une semaine, entièrement à distance.",
     book_call: "Réserver un appel de cadrage de 30\u{a0}min",
     get_checklist: "Obtenir la checklist gratuite",
-    no_tracking: " · lien simple, sans pistage",
+    illustration_alt: "Un gobelin dessiné à la main, lunettes de soudeur sur le front, en plein hacking sur son ordinateur, à côté d'un canard en plastique et d'une pile de livres où l'on lit code, build, break, repeat",
     familiar_title: "Ça vous parle\u{a0}?",
     quotes: [
         "«\u{a0}Mes développeurs créent de plus en plus de bugs dans le produit, et ils disent que c'est à cause de l'IA.\u{a0}»",
