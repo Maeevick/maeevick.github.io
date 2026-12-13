@@ -11,7 +11,7 @@ pub fn NotFoundPage() -> impl IntoView {
         <Html attr:lang="en" />
         <Title text="maeevick.com - Page not found" />
         <Meta name="robots" content="noindex" />
-        <SiteHeader lang=Lang::En />
+        <SiteHeader lang=Lang::En twins=None />
         <main id="main" class="mx-auto flex max-w-page flex-col gap-5 px-6 py-20">
             <h1 class="text-section font-bold">"Page not found"</h1>
             <p class="text-text-soft">"[Placeholder] The old pages are offline until the archive rework."</p>

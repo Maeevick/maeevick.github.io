@@ -1,7 +1,7 @@
 use leptos::prelude::*;
 use leptos_meta::{Html, Meta, Title};
 
-use crate::i18n::Lang;
+use crate::i18n::{Lang, Twins};
 use crate::layout::{SiteFooter, SiteHeader};
 use crate::links;
 
@@ -18,7 +18,7 @@ pub fn HomePlaceholder(lang: Lang) -> impl IntoView {
         <Html attr:lang=code />
         <Title text="maeevick.com" />
         <Meta name="description" content="Harnessing your AI agents - secure, reliable, efficient." />
-        <SiteHeader lang />
+        <SiteHeader lang twins=Some(Twins { en: "/", fr: "/fr/" }) />
         <main id="main" class="mx-auto flex max-w-page flex-col gap-5 px-6 py-20">
             <h1 class="text-display font-bold">
                 "AI in production. " <span class="text-workshop">"Safely."</span>

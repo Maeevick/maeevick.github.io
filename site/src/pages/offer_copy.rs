@@ -1,4 +1,4 @@
-use crate::i18n::Lang;
+use crate::i18n::{Lang, Twins};
 
 pub struct OfferCopy {
     pub path: &'static str,
@@ -54,6 +54,11 @@ pub struct FaqCopy {
     pub items: &'static [&'static str],
     pub after: &'static str,
 }
+
+pub const OFFER_TWINS: Twins = Twins {
+    en: "/vault/ai-agents-safety-review/",
+    fr: "/fr/vault/ai-agents-safety-review/",
+};
 
 impl OfferCopy {
     pub fn in_lang(lang: Lang) -> &'static OfferCopy {
