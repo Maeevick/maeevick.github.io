@@ -34,13 +34,26 @@ pub fn HomePlaceholder(lang: Lang) -> impl IntoView {
 mod tests {
     use super::*;
 
+    fn rendered_home(lang: Lang) -> String {
+        Owner::new().with(|| {
+            leptos_meta::provide_meta_context();
+            view! { <HomePlaceholder lang /> }.to_html()
+        })
+    }
+
     #[test]
     fn the_french_home_leads_to_the_french_offer() {
-        let home = Owner::new().with(|| {
-            leptos_meta::provide_meta_context();
-            view! { <HomePlaceholder lang=Lang::Fr /> }.to_html()
-        });
+        let home = rendered_home(Lang::Fr);
 
         assert!(home.contains(r#"href="/fr/vault/ai-agents-safety-review/""#));
+    }
+
+    #[test]
+    fn the_home_presents_the_three_trades_in_each_language() {
+        let english = rendered_home(Lang::En);
+        let french = rendered_home(Lang::Fr);
+
+        assert!(english.contains("What I bring to your team"));
+        assert!(french.contains("Ce que j'apporte à votre équipe"));
     }
 }
