@@ -1,6 +1,7 @@
 pub mod app;
 pub mod built_site;
 pub mod finalize;
+pub mod i18n;
 pub mod layout;
 pub mod links;
 pub mod pages;

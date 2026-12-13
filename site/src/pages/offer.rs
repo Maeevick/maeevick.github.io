@@ -1,6 +1,7 @@
 use leptos::prelude::*;
 use leptos_meta::{Html, Link, Meta, Title};
 
+use crate::i18n::Lang;
 use crate::layout::{BookingLink, SiteFooter, SiteHeader};
 use crate::links;
 
@@ -10,7 +11,7 @@ const SECONDARY_BUTTON: &str =
 const SECTION_TITLE: &str = "text-section font-bold";
 
 #[component]
-pub fn OfferPage() -> impl IntoView {
+pub fn OfferPage(#[allow(unused_variables)] lang: Lang) -> impl IntoView {
     view! {
         <Html attr:lang="en" />
         <Title text="maeevick.com - AI Agents Safety Review" />
@@ -395,9 +396,13 @@ mod tests {
     use super::*;
 
     fn rendered_offer_page() -> String {
+        rendered_offer_page_in(Lang::En)
+    }
+
+    fn rendered_offer_page_in(lang: Lang) -> String {
         Owner::new().with(|| {
             leptos_meta::provide_meta_context();
-            view! { <OfferPage /> }.to_html()
+            view! { <OfferPage lang /> }.to_html()
         })
     }
 
@@ -441,5 +446,12 @@ mod tests {
         let page = rendered_offer_page();
 
         assert!(page.contains("Prices excl. VAT · TVA non applicable, art. 293 B du CGI."));
+    }
+
+    #[test]
+    fn the_french_offer_page_carries_the_vat_exemption_in_french() {
+        let page = rendered_offer_page_in(Lang::Fr);
+
+        assert!(page.contains("Prix HT · TVA non applicable, art. 293 B du CGI."));
     }
 }

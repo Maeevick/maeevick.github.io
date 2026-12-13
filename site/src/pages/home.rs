@@ -1,14 +1,9 @@
 use leptos::prelude::*;
 use leptos_meta::{Html, Meta, Title};
 
+use crate::i18n::Lang;
 use crate::layout::{SiteFooter, SiteHeader};
 use crate::links;
-
-#[derive(Clone, Copy, PartialEq)]
-pub enum Lang {
-    En,
-    Fr,
-}
 
 #[component]
 pub fn HomePlaceholder(lang: Lang) -> impl IntoView {
