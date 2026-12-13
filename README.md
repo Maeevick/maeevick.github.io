@@ -1,89 +1,57 @@
 # maeevick.com
 
-![Build and Deploy](https://github.com/Maeevick/maeevick.github.io/workflows/build_and_deploy/badge.svg)
-![Grimble Running Build](https://github.com/Maeevick/maeevick.github.io/workflows/Build%20and%20Deploy%20Grimble%20Running%20Mini%20Game/badge.svg)
+![site](https://github.com/Maeevick/maeevick.github.io/actions/workflows/site.yml/badge.svg)
 ![License](https://img.shields.io/badge/License-MIT%20%2B%20CC%20BY--NC--SA%204.0-blue.svg)
 
-Personal site of Aurel Estoup (Maeevick) — CTPO-as-a-Service for pre-PMF startups & Tech4Good, crossroads of professional and creative worlds.
+Personal site of Aurel Estoup (Maeevick): **AI in production. Safely.** The AI Agents Safety Review offer, its free founder checklist, and soon the goblin universe again.
 
 https://www.maeevick.com
 
-## Structure
-
-Four sections:
-
-- **The Tavern** (`/`) — Home, professional pitch, latest content
-- **Trix's Lab** (`/trix-lab/`) — Technical experiments, side projects, games
-- **Grimble's Codex** (`/grimble-codex/`) — World-building, characters, lore
-- **Veil's Vault** (`/veil-vault/`) — Cybersecurity research, vulnerability findings, bug bounties
-
-## Getting Started
-
-### Prerequisites
-
-- **Zola** (v0.20.0+)
-
-### Quick Start
-
-```bash
-git clone https://github.com/Maeevick/maeevick.github.io.git
-cd maeevick.github.io/app
-
-# Serve locally
-zola serve
-# → http://127.0.0.1:1111
-
-# Build for production
-zola build
-
-# Check for issues
-zola check
-```
-
-## Tech Stack
-
-### Core
-
-- **Zola** — Static site generator (Rust)
-- **SCSS** — Styling via CSS custom properties, dark-mode first design system
-- **Tera** — Zola's templating engine, macro component library in `templates/macros/`
-
-### Design System
-
-- **Fonts** — VT323 (display/headings), Space Mono (body), both self-hosted as woff2
-- **Colors** — Orange primary, magenta + blue accents, pink→orange gradient throughout
-- **Per-section accent** — Trix=orange, Grimble=blue, Veil=magenta via `body.section-*` class
-- **No JavaScript** for UI — CSS-only hamburger menu, dark mode permanent (system default)
-
-### Performance & Accessibility
-
-- **Images** — WebP with JPEG fallback via `<picture>`, resized to display dimensions
-- **Lighthouse** — Targeting 100/100 across all categories on production build
-- **i18n** — Bilingual EN/FR with locale-aware date formatting
-
-### Games & Interactive Content
-
-- **Rust + Bevy Engine** — Game development
-- **WebAssembly (WASM)** — Browser-compatible game runtime
-- **Scaleway Object Storage** — Cloud hosting for WASM builds
-
-## Repository Layout
+## Repository layout
 
 ```
-app/                  # Zola site root
-  content/            # Markdown content (EN + FR .fr.md pairs)
-  templates/          # Tera templates + macros/components.html
-  sass/               # SCSS source
-    components/       # Per-component partials
-  static/             # Fonts, images, favicon
-grimble-running/      # Rust/Bevy game source
+site/              the website: Leptos 0.8 (islands), Tailwind CSS v4, generated as static HTML
+  src/             pages, layout, post-processing of the generated pages, the local static server
+  style/           Tailwind entry and design tokens
+  assets/          fonts (Space Mono, SIL OFL), images, favicon, the checklist PDF
+  ci/              browser-side checkers for CI: Lighthouse, the Nu HTML validator (npm lockfile)
+grimble-running/   Rust + Bevy game, built to WebAssembly
+trix-blasting/     Rust + Bevy game, built to WebAssembly
+tools.mk           CI tools pinned by version and SHA-256
+Makefile           repository-wide gates: secrets, workflows
 ```
+
+## Getting started
+
+Prerequisites: Rust (the toolchain pinned in `site/rust-toolchain.toml` installs itself through rustup) and [cargo-leptos](https://crates.io/crates/cargo-leptos) 0.3.13.
+
+```sh
+cd site
+make help      # every target, one line each
+make dev       # edit with live reload on http://127.0.0.1:3000
+make check     # format, lockfile, clippy (server and WebAssembly), tests
+make preview   # build the static site into target/dist and serve it like GitHub Pages on :8080
+```
+
+Pages without an island ship no JavaScript. Every page works with JavaScript disabled.
+
+## Pipeline
+
+`.github/workflows/site.yml` runs on every pull request and push to `main`, and every Monday:
+
+| Stage | What |
+|---|---|
+| workflows, secrets, check, audit | actionlint and zizmor, gitleaks on the full history, the `make check` gate, cargo-deny and npm audit |
+| build | once: verified tools, `cargo leptos build`, static generation, then artefacts reused by every later stage |
+| scan, smoke | HTML validation, internal links, CycloneDX SBOM; pages answer 200 with no script, Lighthouse 99+ on mobile and desktop |
+| deliver, deploy, live | `main` only: build provenance attestation, GitHub Pages after a manual approval, then a smoke test of the live site |
+
+Actions are pinned by commit SHA, tools by SHA-256, npm by lockfile; new versions wait 7 days before adoption (Dependabot keeps them current). Every stage is a `make` target, so it runs the same way locally.
 
 ## License
 
-Dual license:
+- **Code** (Rust, Makefiles, workflows): [MIT](LICENSE)
+- **Creative content** (texts, stories, lore, images): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+- **Space Mono** font: [SIL Open Font License 1.1](site/assets/fonts/OFL-SpaceMono.txt)
 
-- **Code** (templates, SCSS, config) — [MIT License](LICENSE)
-- **Creative content** (texts, stories, lore, images) — [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-
-Questions? Open an issue or reach out on [LinkedIn](https://www.linkedin.com/in/aurel-estoup/) or [BlueSky](https://bsky.app/profile/maeevick.bsky.social).
+Questions? Open an issue or reach out on [LinkedIn](https://www.linkedin.com/in/aurel-estoup/).
