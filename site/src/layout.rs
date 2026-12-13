@@ -150,4 +150,11 @@ mod tests {
             assert!(!header.contains(&format!("href=\"{section}")), "{section}");
         }
     }
+
+    #[test]
+    fn the_header_shows_the_goblin_avatar_as_decoration_beside_the_site_name() {
+        let header = rendered_header();
+
+        assert!(header.contains(r#"src="/img/goblin-avatar.webp" alt="""#));
+    }
 }
