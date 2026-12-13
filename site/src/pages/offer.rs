@@ -31,7 +31,7 @@ pub fn OfferPage(lang: Lang) -> impl IntoView {
             <Hero lang copy />
             <SoundsFamiliar copy />
             <FreeChecklist copy />
-            <Tiers copy />
+            <Tiers lang copy />
             <HowItWorks copy />
             <WhatItIsNot copy />
             <WhoYouWillWorkWith copy />
@@ -45,24 +45,54 @@ pub fn OfferPage(lang: Lang) -> impl IntoView {
 #[component]
 fn Hero(lang: Lang, copy: &'static OfferCopy) -> impl IntoView {
     view! {
-        <section aria-labelledby="hero-title" class="mx-auto flex max-w-page flex-col gap-5 px-6 pt-20 pb-18">
-            <div lang="en" class="contents">
-                <p class="text-small font-bold tracking-[0.06em] text-workshop uppercase">"AI Agents Safety Review"</p>
-                <h1 id="hero-title" class="text-display font-bold tracking-[-0.01em]">
-                    "AI in production. " <span class="text-workshop">"Safely."</span>
-                </h1>
-                <p class="text-lead">"Harnessing your AI agents - secure, reliable, efficient."</p>
+        <section aria-labelledby="hero-title" class="mx-auto flex max-w-page flex-wrap items-center gap-12 px-6 pt-20 pb-18">
+            <div class="flex min-w-0 flex-[999_1_560px] flex-col gap-4.5">
+                <div lang="en" class="contents">
+                    <p class="text-small text-muted">"Aurel Estoup, a.k.a. Maeevick"</p>
+                    <h1 id="hero-title" class="text-display font-bold tracking-[-0.01em]">
+                        "AI in production. " <span class="text-workshop">"Safely."</span>
+                    </h1>
+                    <p class="text-lead">"Harnessing your AI agents - secure, reliable, efficient."</p>
+                    <p class="text-muted">"Staff Engineer · full-stack, platform & security"</p>
+                </div>
+                <p class="max-w-lead text-text-soft">{copy.pitch}</p>
+                <Terminal />
+                <div class="mt-2 flex flex-wrap gap-3">
+                    <BookingLink lang class=PRIMARY_BUTTON>{copy.book_call}</BookingLink>
+                    <a href="#checklist" class=SECONDARY_BUTTON>{copy.get_checklist}</a>
+                </div>
             </div>
-            <p class="max-w-lead text-text-soft">{copy.pitch}</p>
-            <div class="mt-2 flex flex-wrap gap-3">
-                <BookingLink lang class=PRIMARY_BUTTON>{copy.book_call}</BookingLink>
-                <a href="#checklist" class=SECONDARY_BUTTON>{copy.get_checklist}</a>
-            </div>
-            <p class="text-caption break-all text-muted">
-                <BookingLink lang class="inline-flex items-center text-muted">{links::BOOKING_LABEL}</BookingLink>
-                {copy.no_tracking}
-            </p>
+            <img
+                src="/img/goblin.webp"
+                alt=copy.illustration_alt
+                width="653"
+                height="618"
+                class="h-auto w-full max-w-85 flex-[1_1_260px] rounded-md border border-border"
+            />
         </section>
+    }
+}
+
+#[component]
+fn Terminal() -> impl IntoView {
+    view! {
+        <div lang="en" class="mt-1.5 self-start rounded-md border border-border bg-terminal px-4 py-3 text-small">
+            <p class="break-words whitespace-pre-wrap">
+                <span class="text-prompt">"$ "</span>
+                "maeevick audit "
+                <span class="whitespace-nowrap"><span class="text-muted">"--with"</span>" lean"</span>
+                " "
+                <span class="whitespace-nowrap"><span class="text-muted">"--with"</span>" extreme-programming"</span>
+                " "
+                <span class="whitespace-nowrap"><span class="text-muted">"--with"</span>" devsecops"</span>
+                " "
+                <span class="whitespace-nowrap text-muted">"--prod"</span>
+            </p>
+            <p class="break-words whitespace-pre-wrap">
+                <span class="text-prompt">"✔"</span>
+                " 0 goblins spotted in production"
+            </p>
+        </div>
     }
 }
 
@@ -115,7 +145,7 @@ fn FreeChecklist(copy: &'static OfferCopy) -> impl IntoView {
 }
 
 #[component]
-fn Tiers(copy: &'static OfferCopy) -> impl IntoView {
+fn Tiers(lang: Lang, copy: &'static OfferCopy) -> impl IntoView {
     view! {
         <section aria-labelledby="offer-title" class="border-t border-border">
             <div class="mx-auto flex max-w-page flex-col gap-7 px-6 py-18">
@@ -132,6 +162,7 @@ fn Tiers(copy: &'static OfferCopy) -> impl IntoView {
                         .collect_view()}
                 </div>
                 <p class="text-caption text-muted">{copy.prices_note}</p>
+                <BookingLink lang class=format!("self-start {PRIMARY_BUTTON}")>{copy.book_call}</BookingLink>
             </div>
         </section>
     }
@@ -320,11 +351,16 @@ mod tests {
     }
 
     #[test]
-    fn the_offer_never_sells_an_audit_and_names_a_pentest_only_to_rule_it_out() {
+    fn the_offer_never_sells_an_audit_beyond_the_terminal_joke_and_names_a_pentest_only_to_rule_it_out()
+     {
         for (lang, ruling_out) in BOTH_LANGUAGES {
             let page = rendered_offer_page_in(lang).to_lowercase();
 
-            assert!(!page.contains("audit"), "{lang:?}");
+            assert_eq!(
+                page.matches("audit").count(),
+                page.matches("maeevick audit").count(),
+                "{lang:?}"
+            );
             assert_eq!(
                 page.matches("pentest").count(),
                 page.matches(ruling_out).count(),
@@ -378,7 +414,10 @@ mod tests {
 
             assert!(page.contains(r#"src="/img/goblin.webp""#), "{lang:?}");
             assert!(page.contains(r##"href="#checklist""##), "{lang:?}");
-            assert!(!page.contains(links::BOOKING_LABEL), "{lang:?}");
+            assert!(
+                !page.contains(&format!(">{}", links::BOOKING_LABEL)),
+                "{lang:?}"
+            );
         }
     }
 }
