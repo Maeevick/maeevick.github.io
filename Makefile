@@ -3,9 +3,7 @@ include tools.mk
 SHELL := bash
 .SHELLFLAGS := -euo pipefail -c
 
-# The games' workflows keep tag-pinned actions and static keys until their own hardening:
-# they are left out of the workflow audit until then (exception, review by 2027-03-15).
-AUDITED_WORKFLOWS := .github/workflows/site.yml
+AUDITED_WORKFLOWS := $(wildcard .github/workflows/*.yml .github/workflows/*.yaml)
 
 .DEFAULT_GOAL := help
 .PHONY: help secrets workflows
