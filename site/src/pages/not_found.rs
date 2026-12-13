@@ -32,7 +32,7 @@ mod tests {
             view! { <NotFoundPage /> }.to_html()
         });
 
-        assert!(page.contains(r#"href="/" class="#));
+        assert!(page.contains(r#"href="/" hreflang="en" lang="en" class="#));
         assert!(page.contains(r#"href="/fr/" hreflang="fr" lang="fr" class="#));
     }
 }
