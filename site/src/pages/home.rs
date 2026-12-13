@@ -247,4 +247,15 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    fn the_french_home_keeps_its_hero_in_english_marked_as_english() {
+        let home = rendered_home(Lang::Fr);
+
+        let hero_start = home.find(r#"<div lang="en""#).expect("an english part");
+        let hero = &home[hero_start..];
+        assert!(hero.contains("AI in production. "));
+        assert!(hero.contains("Harnessing your AI agents - secure, reliable, efficient."));
+        assert!(hero.contains("0 goblins spotted in production"));
+    }
 }
