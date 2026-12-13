@@ -1,15 +1,44 @@
 use leptos::prelude::*;
 
+use crate::i18n::Lang;
 use crate::links;
 
+struct LayoutCopy {
+    skip_to_content: &'static str,
+    built_with: &'static str,
+    licences: &'static str,
+    opens_in_a_new_tab: &'static str,
+}
+
+static EN: LayoutCopy = LayoutCopy {
+    skip_to_content: "Skip to content",
+    built_with: "Built with Leptos, served static from GitHub Pages. No cookies, no tracking.",
+    licences: "Code MIT · Content CC BY-NC-SA 4.0",
+    opens_in_a_new_tab: " (opens in a new tab)",
+};
+
+static FR: LayoutCopy = LayoutCopy {
+    skip_to_content: "Aller au contenu",
+    built_with: "Construit avec Leptos, servi en statique depuis GitHub Pages. Sans cookies, sans pistage.",
+    licences: "Code MIT · Contenu CC BY-NC-SA 4.0",
+    opens_in_a_new_tab: " (s'ouvre dans un nouvel onglet)",
+};
+
+fn layout_copy(lang: Lang) -> &'static LayoutCopy {
+    match lang {
+        Lang::En => &EN,
+        Lang::Fr => &FR,
+    }
+}
+
 #[component]
-pub fn SiteHeader() -> impl IntoView {
+pub fn SiteHeader(lang: Lang) -> impl IntoView {
     view! {
         <a
             href="#main"
             class="sr-only bg-workshop px-4 py-2 font-bold text-bg focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
         >
-            "Skip to content"
+            {layout_copy(lang).skip_to_content}
         </a>
         <header class="border-b border-border">
             <div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4 px-6 py-4">
@@ -35,24 +64,25 @@ pub fn SiteHeader() -> impl IntoView {
 }
 
 #[component]
-pub fn SiteFooter() -> impl IntoView {
+pub fn SiteFooter(lang: Lang) -> impl IntoView {
+    let copy = layout_copy(lang);
     view! {
         <footer class="border-t border-border">
             <div class="mx-auto flex max-w-page flex-wrap justify-between gap-x-6 gap-y-2 p-6 text-caption text-muted">
-                <p>"Built with Leptos, served static from GitHub Pages. No cookies, no tracking."</p>
-                <p>"Code MIT · Content CC BY-NC-SA 4.0"</p>
+                <p>{copy.built_with}</p>
+                <p>{copy.licences}</p>
             </div>
         </footer>
     }
 }
 
 #[component]
-pub fn BookingLink(#[prop(into)] class: String, children: Children) -> impl IntoView {
+pub fn BookingLink(lang: Lang, #[prop(into)] class: String, children: Children) -> impl IntoView {
     view! {
         <a href=links::BOOKING target="_blank" rel="noopener noreferrer" class=class>
             {children()}
             <NewTabIcon />
-            <span class="sr-only">" (opens in a new tab)"</span>
+            <span class="sr-only">{layout_copy(lang).opens_in_a_new_tab}</span>
         </a>
     }
 }

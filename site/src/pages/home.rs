@@ -18,7 +18,7 @@ pub fn HomePlaceholder(lang: Lang) -> impl IntoView {
         <Html attr:lang=code />
         <Title text="maeevick.com" />
         <Meta name="description" content="Harnessing your AI agents - secure, reliable, efficient." />
-        <SiteHeader />
+        <SiteHeader lang />
         <main id="main" class="mx-auto flex max-w-page flex-col gap-5 px-6 py-20">
             <h1 class="text-display font-bold">
                 "AI in production. " <span class="text-workshop">"Safely."</span>
@@ -26,6 +26,6 @@ pub fn HomePlaceholder(lang: Lang) -> impl IntoView {
             <p class="text-muted">{note}</p>
             <a href=links::OFFER class="self-start py-2.5 font-bold text-workshop">"AI Agents Safety Review →"</a>
         </main>
-        <SiteFooter />
+        <SiteFooter lang />
     }
 }
