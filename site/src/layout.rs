@@ -95,7 +95,19 @@ pub fn SiteFooter(lang: Lang) -> impl IntoView {
     let copy = layout_copy(lang);
     view! {
         <footer class="border-t border-border">
-            <div class="mx-auto flex max-w-page flex-wrap justify-between gap-x-6 gap-y-2 p-6 text-caption text-muted">
+            <div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-2 p-6 text-caption text-muted">
+                <ul class="flex flex-wrap gap-x-6 text-note">
+                    <li>
+                        <ExternalLink href=links::LINKEDIN lang class="inline-flex min-h-11 items-center">
+                            "LinkedIn"
+                        </ExternalLink>
+                    </li>
+                    <li>
+                        <ExternalLink href=links::GITHUB lang class="inline-flex min-h-11 items-center">
+                            "GitHub"
+                        </ExternalLink>
+                    </li>
+                </ul>
                 <p>{copy.built_with}</p>
                 <p>{copy.licences}</p>
             </div>
@@ -106,7 +118,21 @@ pub fn SiteFooter(lang: Lang) -> impl IntoView {
 #[component]
 pub fn BookingLink(lang: Lang, #[prop(into)] class: String, children: Children) -> impl IntoView {
     view! {
-        <a href=links::BOOKING target="_blank" rel="noopener noreferrer" class=class>
+        <ExternalLink href=links::BOOKING lang class>
+            {children()}
+        </ExternalLink>
+    }
+}
+
+#[component]
+pub fn ExternalLink(
+    href: &'static str,
+    lang: Lang,
+    #[prop(into)] class: String,
+    children: Children,
+) -> impl IntoView {
+    view! {
+        <a href=href target="_blank" rel="noopener noreferrer" class=class>
             {children()}
             <NewTabIcon />
             <span class="sr-only">{layout_copy(lang).opens_in_a_new_tab}</span>
