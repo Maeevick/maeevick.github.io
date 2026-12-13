@@ -60,13 +60,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_not_found_page_leads_home_in_english_and_in_french() {
+    fn the_not_found_page_leads_home_in_english_only() {
         let page = Owner::new().with(|| {
             leptos_meta::provide_meta_context();
             view! { <NotFoundPage /> }.to_html()
         });
 
         assert!(page.contains(r#"href="/" hreflang="en" lang="en" class="#));
-        assert!(page.contains(r#"href="/fr/" hreflang="fr" lang="fr" class="#));
+        assert!(!page.contains(r#"lang="fr""#));
     }
 }
