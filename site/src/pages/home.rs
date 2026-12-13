@@ -214,4 +214,37 @@ mod tests {
         assert!(english.contains("What I bring to your team"));
         assert!(french.contains("Ce que j'apporte à votre équipe"));
     }
+
+    #[test]
+    fn the_home_has_one_main_heading_in_each_language() {
+        for lang in [Lang::En, Lang::Fr] {
+            let home = rendered_home(lang);
+
+            assert_eq!(home.matches("<h1").count(), 1, "{lang:?}");
+        }
+    }
+
+    #[test]
+    fn the_english_home_leads_to_the_english_offer() {
+        let home = rendered_home(Lang::En);
+
+        assert!(home.contains(r#"href="/vault/ai-agents-safety-review/""#));
+    }
+
+    #[test]
+    fn the_home_shows_no_email_feed_or_archived_section_until_they_are_ready() {
+        for lang in [Lang::En, Lang::Fr] {
+            let home = rendered_home(lang);
+
+            for hidden in [
+                "mailto:",
+                "RSS",
+                "Latest from the workshop",
+                "Read the latest",
+                "Play in your browser",
+            ] {
+                assert!(!home.contains(hidden), "{lang:?} shows {hidden}");
+            }
+        }
+    }
 }
