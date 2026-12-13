@@ -159,4 +159,18 @@ mod tests {
 
         assert!(header.contains(r#"src="/img/goblin-avatar.webp" alt="""#));
     }
+
+    #[test]
+    fn the_footer_links_linkedin_and_github_in_a_new_tab_without_sending_the_referrer() {
+        let footer = Owner::new().with(|| view! { <SiteFooter lang=Lang::En /> }.to_html());
+
+        for profile in [links::LINKEDIN, links::GITHUB] {
+            assert!(
+                footer.contains(&format!(
+                    r#"href="{profile}" target="_blank" rel="noopener noreferrer""#
+                )),
+                "{profile}"
+            );
+        }
+    }
 }
