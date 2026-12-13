@@ -279,10 +279,6 @@ fn FinalCall(lang: Lang, copy: &'static OfferCopy) -> impl IntoView {
 mod tests {
     use super::*;
 
-    fn rendered_offer_page() -> String {
-        rendered_offer_page_in(Lang::En)
-    }
-
     fn rendered_offer_page_in(lang: Lang) -> String {
         Owner::new().with(|| {
             leptos_meta::provide_meta_context();
@@ -290,44 +286,54 @@ mod tests {
         })
     }
 
-    #[test]
-    fn the_offer_page_has_one_main_heading() {
-        let page = rendered_offer_page();
+    const BOTH_LANGUAGES: [(Lang, &str); 2] =
+        [(Lang::En, "not a pentest"), (Lang::Fr, "pas un pentest")];
 
-        assert_eq!(page.matches("<h1").count(), 1);
+    #[test]
+    fn the_offer_page_has_one_main_heading_in_each_language() {
+        for (lang, _) in BOTH_LANGUAGES {
+            let page = rendered_offer_page_in(lang);
+
+            assert_eq!(page.matches("<h1").count(), 1, "{lang:?}");
+        }
     }
 
     #[test]
     fn every_booking_link_opens_the_scoping_call_in_a_new_tab_without_sending_the_referrer() {
-        let page = rendered_offer_page();
+        for (lang, _) in BOTH_LANGUAGES {
+            let page = rendered_offer_page_in(lang);
 
-        let booking_links = page
-            .matches(&format!(r#"href="{}""#, links::BOOKING))
-            .count();
-        let new_tab_links = page
-            .matches(&format!(
-                r#"href="{}" target="_blank" rel="noopener noreferrer""#,
-                links::BOOKING
-            ))
-            .count();
-        assert_eq!(booking_links, 3);
-        assert_eq!(new_tab_links, booking_links);
+            let booking_links = page
+                .matches(&format!(r#"href="{}""#, links::BOOKING))
+                .count();
+            let new_tab_links = page
+                .matches(&format!(
+                    r#"href="{}" target="_blank" rel="noopener noreferrer""#,
+                    links::BOOKING
+                ))
+                .count();
+            assert_eq!(booking_links, 3, "{lang:?}");
+            assert_eq!(new_tab_links, booking_links, "{lang:?}");
+        }
     }
 
     #[test]
     fn the_offer_never_sells_an_audit_and_names_a_pentest_only_to_rule_it_out() {
-        let page = rendered_offer_page().to_lowercase();
+        for (lang, ruling_out) in BOTH_LANGUAGES {
+            let page = rendered_offer_page_in(lang).to_lowercase();
 
-        assert!(!page.contains("audit"));
-        assert_eq!(
-            page.matches("pentest").count(),
-            page.matches("not a pentest").count()
-        );
+            assert!(!page.contains("audit"), "{lang:?}");
+            assert_eq!(
+                page.matches("pentest").count(),
+                page.matches(ruling_out).count(),
+                "{lang:?}"
+            );
+        }
     }
 
     #[test]
     fn the_prices_carry_the_vat_exemption_mention() {
-        let page = rendered_offer_page();
+        let page = rendered_offer_page_in(Lang::En);
 
         assert!(page.contains("Prices excl. VAT · TVA non applicable, art. 293 B du CGI."));
     }
