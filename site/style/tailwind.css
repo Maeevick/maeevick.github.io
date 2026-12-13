@@ -73,6 +73,8 @@
   }
   a {
     color: var(--color-text);
+    text-decoration-line: underline;
+    text-underline-offset: 0.2em;
   }
   a:hover {
     color: var(--color-workshop);
