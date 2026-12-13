@@ -388,13 +388,8 @@ mod tests {
         let english = rendered_offer_page_in(Lang::En);
         let french = rendered_offer_page_in(Lang::Fr);
 
-        assert!(
-            english
-                .contains(r#"href="/fr/vault/ai-agents-safety-review/" hreflang="fr" lang="fr""#)
-        );
-        assert!(
-            french.contains(r#"href="/vault/ai-agents-safety-review/" hreflang="en" lang="en""#)
-        );
+        assert!(english.contains(r#"href="/fr/" hreflang="fr" lang="fr""#));
+        assert!(french.contains(r#"href="/" hreflang="en" lang="en""#));
     }
 
     #[test]

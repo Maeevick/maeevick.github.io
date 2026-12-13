@@ -9,7 +9,6 @@ use leptos_router::{
 
 use crate::i18n::Lang;
 use crate::pages::checklist::ChecklistPage;
-use crate::pages::home::HomePage;
 use crate::pages::not_found::NotFoundPage;
 use crate::pages::offer::OfferPage;
 
@@ -40,21 +39,11 @@ pub fn App() -> impl IntoView {
             <Routes fallback=NotFoundPage>
                 <Route
                     path=path!("/")
-                    view=|| view! { <HomePage lang=Lang::En /> }
-                    ssr=SsrMode::Static(StaticRoute::new())
-                />
-                <Route
-                    path=path!("/fr/")
-                    view=|| view! { <HomePage lang=Lang::Fr /> }
-                    ssr=SsrMode::Static(StaticRoute::new())
-                />
-                <Route
-                    path=path!("/vault/ai-agents-safety-review/")
                     view=|| view! { <OfferPage lang=Lang::En /> }
                     ssr=SsrMode::Static(StaticRoute::new())
                 />
                 <Route
-                    path=path!("/fr/vault/ai-agents-safety-review/")
+                    path=path!("/fr/")
                     view=|| view! { <OfferPage lang=Lang::Fr /> }
                     ssr=SsrMode::Static(StaticRoute::new())
                 />
