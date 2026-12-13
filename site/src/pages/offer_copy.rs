@@ -51,9 +51,14 @@ pub struct FaqCopy {
     pub after: &'static str,
 }
 
-pub const OFFER_TWINS: Twins = Twins {
+pub const HOME_TWINS: Twins = Twins {
     en: "/",
     fr: "/fr/",
+};
+
+pub const STABLE_TWINS: Twins = Twins {
+    en: "/ai-in-production-safely/",
+    fr: "/fr/ai-in-production-safely/",
 };
 
 impl OfferCopy {

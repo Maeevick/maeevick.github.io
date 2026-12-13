@@ -2,9 +2,10 @@ use leptos::prelude::*;
 use leptos_meta::{Html, Link, Meta, Title};
 
 use crate::i18n::Lang;
+use crate::i18n::Twins;
 use crate::layout::{BookingLink, SiteFooter, SiteHeader};
 use crate::links;
-use crate::pages::offer_copy::{FaqCopy, OFFER_TWINS, OfferCopy, TierCopy};
+use crate::pages::offer_copy::{FaqCopy, HOME_TWINS, OfferCopy, TierCopy};
 
 const SITE: &str = "https://www.maeevick.com";
 const PRIMARY_BUTTON: &str = "inline-flex min-h-12 items-center rounded-md bg-workshop px-5.5 font-bold text-bg no-underline hover:text-bg";
@@ -19,14 +20,14 @@ const TIER_COLOURS: [(&str, &str); 3] = [
 ];
 
 #[component]
-pub fn OfferPage(lang: Lang) -> impl IntoView {
+pub fn OfferPage(lang: Lang, #[allow(unused_variables)] twins: Twins) -> impl IntoView {
     let copy = OfferCopy::in_lang(lang);
     view! {
         <Html attr:lang=lang.code() />
         <Title text="maeevick.com - AI Agents Safety Review" />
         <Meta name="description" content=copy.meta_description />
         <Link rel="canonical" href=format!("{SITE}{}", copy.path) />
-        <SiteHeader lang twins=Some(OFFER_TWINS) />
+        <SiteHeader lang twins=Some(HOME_TWINS) />
         <main id="main">
             <Hero lang copy />
             <SoundsFamiliar copy />
@@ -313,9 +314,13 @@ mod tests {
     use super::*;
 
     fn rendered_offer_page_in(lang: Lang) -> String {
+        rendered_offer_page_at(lang, HOME_TWINS)
+    }
+
+    fn rendered_offer_page_at(lang: Lang, twins: Twins) -> String {
         Owner::new().with(|| {
             leptos_meta::provide_meta_context();
-            view! { <OfferPage lang /> }.to_html()
+            view! { <OfferPage lang twins /> }.to_html()
         })
     }
 
@@ -414,5 +419,12 @@ mod tests {
                 "{lang:?}"
             );
         }
+    }
+
+    #[test]
+    fn the_offer_at_its_stable_address_links_to_its_french_twin_there() {
+        let page = rendered_offer_page_at(Lang::En, crate::pages::offer_copy::STABLE_TWINS);
+
+        assert!(page.contains(r#"href="/fr/ai-in-production-safely/" hreflang="fr" lang="fr""#));
     }
 }
