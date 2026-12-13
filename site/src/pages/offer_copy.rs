@@ -331,7 +331,7 @@ static FR: OfferCopy = OfferCopy {
     who_career: "Plus de 15 ans entre web full-stack, plateforme, pipelines de données, sécurité et direction produit (CTO/CTPO). Pratiquant Lean, Extreme Programming et DevSecOps. Bug Bounty Hunter sur HackerOne, Intigriti et YesWeHack.",
     who_past_start: "Ancien archéologue ",
     who_past_aside: "(fouiller les couches de legacy et de sécurité, c'est toujours le métier)",
-    who_past_end: ". En télétravail près de Nantes, en français ou en anglais. Le bonnet vient à chaque appel.",
+    who_past_end: ". En télétravail près de Nantes, en français ou en anglais. Le bonnet est inclus.",
     faq_title: "Questions",
     faq: [
         FaqCopy {
