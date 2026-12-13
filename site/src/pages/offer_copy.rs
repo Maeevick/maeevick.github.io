@@ -141,7 +141,7 @@ static EN: OfferCopy = OfferCopy {
         ),
         (
             "Review",
-            "1 to 2 weeks: interviews, a read-only look at how your agents are set up, and a security check of what they touch.",
+            "1 to 2 weeks (longer for Tier 3): interviews, a read-only look at how your agents are set up, and a security check of what they touch.",
         ),
         (
             "Readout",
@@ -299,7 +299,7 @@ static FR: OfferCopy = OfferCopy {
         ),
         (
             "Revue",
-            "1 à 2 semaines\u{a0}: des entretiens, un coup d'œil en lecture seule sur la config de tes agents, et une vérification de sécurité de ce qu'ils touchent.",
+            "1 à 2 semaines (plus long pour le niveau 3)\u{a0}: des entretiens, un coup d'œil en lecture seule sur la config de tes agents, et une vérification de sécurité de ce qu'ils touchent.",
         ),
         (
             "Restitution",
