@@ -11,6 +11,7 @@ use crate::i18n::Lang;
 use crate::pages::checklist::ChecklistPage;
 use crate::pages::not_found::NotFoundPage;
 use crate::pages::offer::OfferPage;
+use crate::pages::offer_copy::HOME_TWINS;
 
 pub fn shell(_options: LeptosOptions) -> impl IntoView {
     view! {
@@ -39,12 +40,12 @@ pub fn App() -> impl IntoView {
             <Routes fallback=NotFoundPage>
                 <Route
                     path=path!("/")
-                    view=|| view! { <OfferPage lang=Lang::En /> }
+                    view=|| view! { <OfferPage lang=Lang::En twins=HOME_TWINS /> }
                     ssr=SsrMode::Static(StaticRoute::new())
                 />
                 <Route
                     path=path!("/fr/")
-                    view=|| view! { <OfferPage lang=Lang::Fr /> }
+                    view=|| view! { <OfferPage lang=Lang::Fr twins=HOME_TWINS /> }
                     ssr=SsrMode::Static(StaticRoute::new())
                 />
                 <Route
