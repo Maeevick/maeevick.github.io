@@ -3,7 +3,3 @@ pub const BOOKING_LABEL: &str = "cal.com/maeevick/scoping-call-ai-in-production-
 pub const CHECKLIST: &str = "/vault/founder-checklist/";
 pub const OFFER: &str = "/vault/ai-agents-safety-review/";
 pub const HOME: &str = "/";
-pub const WORKSHOP: &str = "/workshop/";
-pub const CODEX: &str = "/codex/";
-pub const VAULT: &str = "/vault/";
-pub const ABOUT: &str = "/#about";

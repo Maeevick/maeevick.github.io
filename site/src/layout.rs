@@ -53,14 +53,6 @@ pub fn SiteHeader(lang: Lang, twins: Option<Twins>) -> impl IntoView {
                     ></span>
                     <span class="text-xl font-bold">"maeevick"</span>
                 </a>
-                <nav aria-label="Main navigation">
-                    <ul class="flex flex-wrap gap-x-6 gap-y-1 text-note">
-                        <li><a href=links::WORKSHOP class="inline-block py-2.5 no-underline">"Workshop"</a></li>
-                        <li><a href=links::CODEX class="inline-block py-2.5 no-underline">"Codex"</a></li>
-                        <li><a href=links::VAULT class="inline-block py-2.5 no-underline">"Vault"</a></li>
-                        <li><a href=links::ABOUT class="inline-block py-2.5 no-underline">"About"</a></li>
-                    </ul>
-                </nav>
                 {twins.map(|twins| view! { <LanguageSwitch lang twins /> })}
             </div>
         </header>
