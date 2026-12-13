@@ -46,11 +46,13 @@ pub fn SiteHeader(lang: Lang, twins: Option<Twins>) -> impl IntoView {
         <header class="border-b border-border">
             <div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4 px-6 py-4">
                 <a href=links::HOME class="flex items-center gap-3 no-underline">
-                    <span
-                        role="img"
-                        aria-label="Goblin avatar placeholder"
-                        class="inline-block size-11 rounded-full border-2 border-dashed border-muted"
-                    ></span>
+                    <img
+                        src="/img/goblin-avatar.webp"
+                        alt=""
+                        width="44"
+                        height="44"
+                        class="size-11 rounded-full bg-text"
+                    />
                     <span class="text-xl font-bold">"maeevick"</span>
                 </a>
                 {twins.map(|twins| view! { <LanguageSwitch lang twins /> })}
