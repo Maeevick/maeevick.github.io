@@ -7,7 +7,8 @@ use leptos_router::{
     static_routes::StaticRoute,
 };
 
-use crate::pages::home::{HomePlaceholder, Lang};
+use crate::i18n::Lang;
+use crate::pages::home::HomePlaceholder;
 use crate::pages::not_found::NotFoundPage;
 use crate::pages::offer::OfferPage;
 
@@ -48,7 +49,7 @@ pub fn App() -> impl IntoView {
                 />
                 <Route
                     path=path!("/vault/ai-agents-safety-review/")
-                    view=OfferPage
+                    view=|| view! { <OfferPage lang=Lang::En /> }
                     ssr=SsrMode::Static(StaticRoute::new())
                 />
                 <Route
