@@ -34,6 +34,7 @@ dist: build ## Generate and finalize the static site, published in target/dist
 	rm -rf $(DIST)
 	cp -R $(SITE_ROOT) $(DIST)
 	rm -f $(DIST)/pkg/*.d.ts
+	find $(DIST) -name .DS_Store -delete
 
 serve: ## Serve target/dist like github pages, at ADDRESS
 	$(SITE) serve $(DIST) $(ADDRESS)
