@@ -34,12 +34,13 @@ fn Hero(copy: &'static HomeCopy) -> impl IntoView {
     view! {
         <section aria-labelledby="hero-title" class="mx-auto flex max-w-page flex-wrap items-center gap-12 px-6 pt-20 pb-18">
             <div class="flex min-w-0 flex-[999_1_560px] flex-col gap-4.5">
-                <p class="text-small text-muted">{copy.who}</p>
+                <div lang="en" class="contents">
+                <p class="text-small text-muted">"Aurel Estoup, a.k.a. Maeevick"</p>
                 <h1 id="hero-title" class="text-display font-bold tracking-[-0.01em]">
-                    {copy.title_start} <span class="text-workshop">{copy.title_accent}</span>
+                    "AI in production. " <span class="text-workshop">"Safely."</span>
                 </h1>
-                <p class="text-lead">{copy.lead}</p>
-                <p class="text-muted">{copy.role}</p>
+                <p class="text-lead">"Harnessing your AI agents - secure, reliable, efficient."</p>
+                <p class="text-muted">"Staff Engineer · full-stack, platform & security"</p>
                 <div class="mt-1.5 self-start rounded-md border border-border bg-terminal px-4 py-3 text-small">
                     <p class="break-words whitespace-pre-wrap">
                         <span class="text-prompt">"$ "</span>
@@ -54,8 +55,9 @@ fn Hero(copy: &'static HomeCopy) -> impl IntoView {
                     </p>
                     <p class="break-words whitespace-pre-wrap">
                         <span class="text-prompt">"✔"</span>
-                        {copy.terminal_result}
+                        " 0 goblins spotted in production"
                     </p>
+                </div>
                 </div>
                 <a
                     href="#contact"
