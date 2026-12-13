@@ -9,13 +9,47 @@ use crate::links;
 pub fn NotFoundPage() -> impl IntoView {
     view! {
         <Html attr:lang="en" />
-        <Title text="maeevick.com - Page not found" />
+        <Title text="maeevick.com - 404, lost in the archives" />
         <Meta name="robots" content="noindex" />
         <SiteHeader lang=Lang::En twins=None />
-        <main id="main" class="mx-auto flex max-w-page flex-col gap-5 px-6 py-20">
-            <h1 class="text-section font-bold">"Page not found"</h1>
-            <p class="text-text-soft">"[Placeholder] The old pages are offline until the archive rework."</p>
-            <a href=links::HOME class="self-start py-2.5 font-bold text-workshop">"Back to the home page"</a>
+        <main id="main" class="mx-auto flex max-w-prose flex-col gap-5 px-6 py-20">
+            <h1 class="text-section font-bold">"404 - Lost in the archives"</h1>
+            <p class="text-text-soft">
+                "Grimble, our archivist goblin, filed this page somewhere very logical. Only he knows where "
+                <span class="text-muted">"(he calls it a classification system)"</span>
+                "."
+            </p>
+            <p class="text-text-soft">
+                "The old Workshop, Codex and Vault pages are being rebuilt. They will come back, possibly with fewer explosions."
+            </p>
+            <div class="self-start rounded-md border border-border bg-terminal px-4 py-3 text-small">
+                <p class="break-words whitespace-pre-wrap">
+                    <span class="text-prompt">"$ "</span>
+                    "maeevick find "
+                    <span class="text-muted">"--this-page"</span>
+                </p>
+                <p class="break-words whitespace-pre-wrap">
+                    <span class="text-vault">"✘"</span>
+                    " 1 goblin spotted in production "
+                    <span class="text-muted">"(sorry)"</span>
+                </p>
+            </div>
+            <a
+                href=links::HOME
+                hreflang="en"
+                lang="en"
+                class="inline-flex min-h-12 items-center self-start rounded-md bg-workshop px-5.5 font-bold text-bg no-underline hover:text-bg"
+            >
+                "Back to the home page"
+            </a>
+            <p lang="fr" class="mt-4 border-t border-border pt-4 text-text-soft">
+                "Page introuvable\u{a0}: Grimble l'a rangée quelque part "
+                <span class="text-muted">"(il appelle ça un système de classement)"</span>
+                ". "
+                <a href="/fr/" hreflang="fr" lang="fr" class="font-bold text-workshop">
+                    "Retour à l'accueil"
+                </a>
+            </p>
         </main>
         <SiteFooter lang=Lang::En />
     }
