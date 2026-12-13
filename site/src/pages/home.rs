@@ -44,13 +44,13 @@ fn Hero(copy: &'static HomeCopy) -> impl IntoView {
                     <p class="break-words whitespace-pre-wrap">
                         <span class="text-prompt">"$ "</span>
                         "maeevick audit "
-                        <span class="text-muted">"--with"</span>
-                        " lean "
-                        <span class="text-muted">"--with"</span>
-                        " extreme-programming "
-                        <span class="text-muted">"--with"</span>
-                        " devsecops "
-                        <span class="text-muted">"--prod"</span>
+                        <span class="whitespace-nowrap"><span class="text-muted">"--with"</span>" lean"</span>
+                        " "
+                        <span class="whitespace-nowrap"><span class="text-muted">"--with"</span>" extreme-programming"</span>
+                        " "
+                        <span class="whitespace-nowrap"><span class="text-muted">"--with"</span>" devsecops"</span>
+                        " "
+                        <span class="whitespace-nowrap text-muted">"--prod"</span>
                     </p>
                     <p class="break-words whitespace-pre-wrap">
                         <span class="text-prompt">"✔"</span>
