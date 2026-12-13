@@ -3,7 +3,7 @@ use leptos_meta::{Html, Meta, Title};
 
 use crate::i18n::{Lang, Twins};
 use crate::layout::{SiteFooter, SiteHeader};
-use crate::links;
+use crate::pages::offer_copy::OfferCopy;
 
 #[component]
 pub fn HomePlaceholder(lang: Lang) -> impl IntoView {
@@ -24,7 +24,7 @@ pub fn HomePlaceholder(lang: Lang) -> impl IntoView {
                 "AI in production. " <span class="text-workshop">"Safely."</span>
             </h1>
             <p class="text-muted">{note}</p>
-            <a href=links::OFFER class="self-start py-2.5 font-bold text-workshop">"AI Agents Safety Review →"</a>
+            <a href=OfferCopy::in_lang(lang).path class="self-start py-2.5 font-bold text-workshop">"AI Agents Safety Review →"</a>
         </main>
         <SiteFooter lang />
     }
