@@ -370,4 +370,15 @@ mod tests {
         assert!(slogan.contains("AI in production. "));
         assert!(slogan.contains("Harnessing your AI agents - secure, reliable, efficient."));
     }
+
+    #[test]
+    fn the_hero_shows_the_goblin_and_calls_to_book_or_get_the_checklist_without_a_raw_url() {
+        for (lang, _) in BOTH_LANGUAGES {
+            let page = rendered_offer_page_in(lang);
+
+            assert!(page.contains(r#"src="/img/goblin.webp""#), "{lang:?}");
+            assert!(page.contains(r##"href="#checklist""##), "{lang:?}");
+            assert!(!page.contains(links::BOOKING_LABEL), "{lang:?}");
+        }
+    }
 }
