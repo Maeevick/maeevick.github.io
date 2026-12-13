@@ -1,0 +1,13 @@
+{
+  "name": "maeevick-site-ci",
+  "private": true,
+  "description": "Browser-side checks of the built site: Lighthouse budgets and HTML validation",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "devDependencies": {
+    "lighthouse": "13.6.0",
+    "vnu-jar": "26.11.28"
+  }
+}
