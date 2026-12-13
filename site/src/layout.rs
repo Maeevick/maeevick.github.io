@@ -141,3 +141,21 @@ fn NewTabIcon() -> impl IntoView {
         </svg>
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn rendered_header() -> String {
+        Owner::new().with(|| view! { <SiteHeader lang=Lang::En twins=None /> }.to_html())
+    }
+
+    #[test]
+    fn the_header_offers_no_section_link_while_the_sections_are_empty() {
+        let header = rendered_header();
+
+        for section in ["/workshop/", "/codex/", "/vault/\"", "/#about"] {
+            assert!(!header.contains(&format!("href=\"{section}")), "{section}");
+        }
+    }
+}
