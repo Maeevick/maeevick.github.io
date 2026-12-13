@@ -8,6 +8,7 @@ struct LayoutCopy {
     built_with: &'static str,
     licences: &'static str,
     opens_in_a_new_tab: &'static str,
+    language: &'static str,
 }
 
 static EN: LayoutCopy = LayoutCopy {
@@ -15,6 +16,7 @@ static EN: LayoutCopy = LayoutCopy {
     built_with: "Built with Leptos, served static from GitHub Pages. No cookies, no tracking.",
     licences: "Code MIT · Content CC BY-NC-SA 4.0",
     opens_in_a_new_tab: " (opens in a new tab)",
+    language: "Language",
 };
 
 static FR: LayoutCopy = LayoutCopy {
@@ -22,6 +24,7 @@ static FR: LayoutCopy = LayoutCopy {
     built_with: "Construit avec Leptos, servi en statique depuis GitHub Pages. Sans cookies, sans pistage.",
     licences: "Code MIT · Contenu CC BY-NC-SA 4.0",
     opens_in_a_new_tab: " (s'ouvre dans un nouvel onglet)",
+    language: "Langue",
 };
 
 fn layout_copy(lang: Lang) -> &'static LayoutCopy {
@@ -32,7 +35,7 @@ fn layout_copy(lang: Lang) -> &'static LayoutCopy {
 }
 
 #[component]
-pub fn SiteHeader(lang: Lang, #[allow(unused_variables)] twins: Option<Twins>) -> impl IntoView {
+pub fn SiteHeader(lang: Lang, twins: Option<Twins>) -> impl IntoView {
     view! {
         <a
             href="#main"
@@ -58,8 +61,38 @@ pub fn SiteHeader(lang: Lang, #[allow(unused_variables)] twins: Option<Twins>) -
                         <li><a href=links::ABOUT class="inline-block py-2.5 no-underline">"About"</a></li>
                     </ul>
                 </nav>
+                {twins.map(|twins| view! { <LanguageSwitch lang twins /> })}
             </div>
         </header>
+    }
+}
+
+#[component]
+fn LanguageSwitch(lang: Lang, twins: Twins) -> impl IntoView {
+    let link = move |target: Lang, href: &'static str, label: &'static str| {
+        let current = target == lang;
+        view! {
+            <a
+                href=href
+                hreflang=target.code()
+                lang=target.code()
+                aria-current=current.then_some("page")
+                class=if current {
+                    "inline-flex min-h-11 items-center px-2 font-bold text-workshop no-underline"
+                } else {
+                    "inline-flex min-h-11 items-center px-2 text-muted no-underline"
+                }
+            >
+                {label}
+            </a>
+        }
+    };
+    view! {
+        <nav aria-label=layout_copy(lang).language class="flex items-center text-small">
+            {link(Lang::En, twins.en, "EN")}
+            <span aria-hidden="true" class="text-muted">"/"</span>
+            {link(Lang::Fr, twins.fr, "FR")}
+        </nav>
     }
 }
 
