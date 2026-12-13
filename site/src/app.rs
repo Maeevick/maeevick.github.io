@@ -53,6 +53,11 @@ pub fn App() -> impl IntoView {
                     ssr=SsrMode::Static(StaticRoute::new())
                 />
                 <Route
+                    path=path!("/fr/vault/ai-agents-safety-review/")
+                    view=|| view! { <OfferPage lang=Lang::Fr /> }
+                    ssr=SsrMode::Static(StaticRoute::new())
+                />
+                <Route
                     path=path!("/404")
                     view=NotFoundPage
                     ssr=SsrMode::Static(StaticRoute::new())
