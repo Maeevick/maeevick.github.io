@@ -9,8 +9,6 @@ ADDRESS ?= 127.0.0.1:8080
 SITE := ./target/release/site
 PAGES := / /fr/ /ai-in-production-safely/ /fr/ai-in-production-safely/ /vault/founder-checklist/
 GONE_PAGES := /trix-lab/hello-trix/ /grimble-codex/grimble-archivist/
-# 0.95, not the handoff's 0.99: CI simulates a mid-tier phone on a host the 4x CPU slowdown is calibrated for
-# (benchmarkIndex ~1800), where / scored 0.86 on 2026-12-13; faster laptops score higher. Aurel's decision, 2026-12-13.
 LIGHTHOUSE_MIN_SCORE := 0.95
 LIVE_URL ?= https://www.maeevick.com
 
