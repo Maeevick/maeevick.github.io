@@ -12,5 +12,8 @@ pkg/
 
 public/
 lighthouse/
+.docs
 .claude
 .env
+.tools/
+node_modules/
