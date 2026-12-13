@@ -172,7 +172,7 @@ static EN: OfferCopy = OfferCopy {
     who_name: "Aurel Estoup, a.k.a. Maeevick. Independent Staff Engineer.",
     who_career: "15+ years across full-stack web, platform, data pipelines, security and product leadership (CTO/CTPO). Lean, Extreme Programming and DevSecOps practitioner. Bug bounty hunter on HackerOne, Intigriti and YesWeHack.",
     who_past_start: "Former archaeologist ",
-    who_past_aside: "(digging through layers is still the job)",
+    who_past_aside: "(digging through legacy and security layers is still the job)",
     who_past_end: ". Working remotely from near Nantes, in French or English. The beanie comes to every call.",
     faq_title: "Questions",
     faq: [
@@ -330,7 +330,7 @@ static FR: OfferCopy = OfferCopy {
     who_name: "Aurel Estoup, alias Maeevick. Staff Engineer indépendant.",
     who_career: "Plus de 15 ans entre web full-stack, plateforme, pipelines de données, sécurité et direction produit (CTO/CTPO). Pratiquant Lean, Extreme Programming et DevSecOps. Bug Bounty Hunter sur HackerOne, Intigriti et YesWeHack.",
     who_past_start: "Ancien archéologue ",
-    who_past_aside: "(fouiller les couches, c'est toujours le métier)",
+    who_past_aside: "(fouiller les couches de legacy et de sécurité, c'est toujours le métier)",
     who_past_end: ". En télétravail près de Nantes, en français ou en anglais. Le bonnet vient à chaque appel.",
     faq_title: "Questions",
     faq: [
