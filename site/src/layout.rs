@@ -1,4 +1,5 @@
 use leptos::prelude::*;
+use leptos_meta::Meta;
 
 use crate::i18n::{Lang, Twins};
 use crate::links;
@@ -31,6 +32,37 @@ fn layout_copy(lang: Lang) -> &'static LayoutCopy {
     match lang {
         Lang::En => &EN,
         Lang::Fr => &FR,
+    }
+}
+
+pub const SITE_URL: &str = "https://www.maeevick.com";
+const SOCIAL_IMAGE: &str = "https://www.maeevick.com/img/og.jpg";
+const SOCIAL_IMAGE_ALT: &str =
+    "AI in production. Safely. Harnessing your AI agents - secure, reliable, efficient.";
+
+#[component]
+pub fn SocialMeta(
+    lang: Lang,
+    title: &'static str,
+    description: &'static str,
+    path: &'static str,
+) -> impl IntoView {
+    let locale = match lang {
+        Lang::En => "en_US",
+        Lang::Fr => "fr_FR",
+    };
+    view! {
+        <Meta property="og:type" content="website" />
+        <Meta property="og:site_name" content="maeevick.com" />
+        <Meta property="og:locale" content=locale />
+        <Meta property="og:title" content=title />
+        <Meta property="og:description" content=description />
+        <Meta property="og:url" content=format!("{SITE_URL}{path}") />
+        <Meta property="og:image" content=SOCIAL_IMAGE />
+        <Meta property="og:image:width" content="1200" />
+        <Meta property="og:image:height" content="630" />
+        <Meta property="og:image:alt" content=SOCIAL_IMAGE_ALT />
+        <Meta name="twitter:card" content="summary_large_image" />
     }
 }
 
