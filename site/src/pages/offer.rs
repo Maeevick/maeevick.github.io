@@ -5,7 +5,7 @@ use crate::i18n::Lang;
 use crate::i18n::Twins;
 use crate::layout::{BookingLink, SiteFooter, SiteHeader};
 use crate::links;
-use crate::pages::offer_copy::{FaqCopy, HOME_TWINS, OfferCopy, TierCopy};
+use crate::pages::offer_copy::{FaqCopy, OfferCopy, TierCopy};
 
 const SITE: &str = "https://www.maeevick.com";
 const PRIMARY_BUTTON: &str = "inline-flex min-h-12 items-center rounded-md bg-workshop px-5.5 font-bold text-bg no-underline hover:text-bg";
@@ -20,14 +20,14 @@ const TIER_COLOURS: [(&str, &str); 3] = [
 ];
 
 #[component]
-pub fn OfferPage(lang: Lang, #[allow(unused_variables)] twins: Twins) -> impl IntoView {
+pub fn OfferPage(lang: Lang, twins: Twins) -> impl IntoView {
     let copy = OfferCopy::in_lang(lang);
     view! {
         <Html attr:lang=lang.code() />
         <Title text="maeevick.com - AI Agents Safety Review" />
         <Meta name="description" content=copy.meta_description />
         <Link rel="canonical" href=format!("{SITE}{}", copy.path) />
-        <SiteHeader lang twins=Some(HOME_TWINS) />
+        <SiteHeader lang twins=Some(twins) />
         <main id="main">
             <Hero lang copy />
             <SoundsFamiliar copy />
@@ -312,6 +312,7 @@ fn FinalCall(lang: Lang, copy: &'static OfferCopy) -> impl IntoView {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::pages::offer_copy::HOME_TWINS;
 
     fn rendered_offer_page_in(lang: Lang) -> String {
         rendered_offer_page_at(lang, HOME_TWINS)

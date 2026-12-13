@@ -71,7 +71,7 @@ impl OfferCopy {
 }
 
 static EN: OfferCopy = OfferCopy {
-    path: "/",
+    path: "/ai-in-production-safely/",
     meta_description: "An independent review of the AI agents your team already uses: what they can reach, what they can break, and how to fix it.",
     pitch: "An independent review of the AI agents your team already uses: what they can reach, what they can break, and how to fix it. From 3,000 € excl. VAT, one week, fully remote.",
     book_call: "Book a 30-min scoping call",
@@ -229,7 +229,7 @@ static EN: OfferCopy = OfferCopy {
 };
 
 static FR: OfferCopy = OfferCopy {
-    path: "/fr/",
+    path: "/fr/ai-in-production-safely/",
     meta_description: "Une revue indépendante des agents IA que ton équipe utilise déjà\u{a0}: ce qu'ils peuvent atteindre, ce qu'ils peuvent casser, et comment réparer.",
     pitch: "Une revue indépendante des agents IA que ton équipe utilise déjà\u{a0}: ce qu'ils peuvent atteindre, ce qu'ils peuvent casser, et comment réparer. À partir de 3\u{a0}000\u{a0}€ HT, une semaine, 100\u{a0}% à distance.",
     book_call: "Réserve un appel de 30\u{a0}min",
