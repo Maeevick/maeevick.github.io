@@ -85,13 +85,14 @@ sbom: $(TOOLS_BIN)/syft ## Write the CycloneDX SBOM of the rust and npm dependen
 	syft scan dir:. --source-name maeevick-site --exclude './target/**' --exclude './ci/node_modules/**' \
 		-o cyclonedx-json=target/sbom.cdx.json
 
-smoke: ## Serve the built site and check its pages, its 404 and its absence of scripts
+smoke: ## Serve the built site and check its pages, their og:image, its 404 and its absence of scripts
 	$(SITE) serve $(DIST) $(ADDRESS) & server=$$!; trap 'kill $$server' EXIT; \
 	curl -fsS -o /dev/null --retry 10 --retry-delay 1 --retry-connrefused "http://$(ADDRESS)/"; \
 	for page in $(PAGES); do \
 		body="$$(curl -fsS "http://$(ADDRESS)$$page")"; \
 		if grep -q '<script' <<< "$$body"; then echo "script found on $$page"; exit 1; fi; \
-		echo "ok 200, no script: $$page"; \
+		grep -q 'property="og:image" content="$(LIVE_URL)/img/og.jpg"' <<< "$$body" || { echo "no og:image on $$page"; exit 1; }; \
+		echo "ok 200, no script, og:image: $$page"; \
 	done; \
 	for page in $(GONE_PAGES); do \
 		status="$$(curl -sS -o /dev/null -w '%{http_code}' "http://$(ADDRESS)$$page")"; \
