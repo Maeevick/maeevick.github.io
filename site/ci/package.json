@@ -4,10 +4,10 @@
   "description": "Browser-side checks of the built site: Lighthouse budgets and HTML validation",
   "license": "MIT",
   "engines": {
-    "node": ">=22.19"
+    "node": ">=26"
   },
   "devDependencies": {
-    "lighthouse": "13.6.0",
-    "vnu-jar": "26.11.28"
+    "html-validate": "11.27.0",
+    "lighthouse": "13.6.0"
   }
 }
