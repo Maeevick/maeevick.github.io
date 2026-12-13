@@ -106,7 +106,7 @@ smoke-live: ## Check the deployed site at LIVE_URL: its pages answer 200, an old
 	status="$$(curl -sS -o /dev/null -w '%{http_code}' "$(LIVE_URL)$(firstword $(GONE_PAGES))")"; \
 	[[ "$$status" == 404 ]] || { echo "expected 404, got $$status"; exit 1; }; echo "ok 404: $(firstword $(GONE_PAGES))"
 
-lighthouse: ## Fail when a page scores under LIGHTHOUSE_MIN_SCORE, mobile or desktop (needs ci-node and chrome)
+lighthouse: ## Fail when a page scores under LIGHTHOUSE_MIN_SCORE, mobile or desktop (needs ci-node, chrome and jq)
 	$(SITE) serve $(DIST) $(ADDRESS) & server=$$!; trap 'kill $$server' EXIT; \
 	curl -fsS -o /dev/null --retry 10 --retry-delay 1 --retry-connrefused "http://$(ADDRESS)/"; \
 	mkdir -p target/lighthouse; \
@@ -115,9 +115,8 @@ lighthouse: ## Fail when a page scores under LIGHTHOUSE_MIN_SCORE, mobile or des
 		flags=(--quiet --output=json --output-path="$$report" --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless=new --no-sandbox"); \
 		[[ "$$preset" == desktop ]] && flags+=(--preset=desktop); \
 		ci/node_modules/.bin/lighthouse "http://$(ADDRESS)$$page" "$${flags[@]}"; \
-		node -e 'const r = require(process.argv[1]); const low = Object.values(r.categories).filter(c => c.score < Number(process.argv[2])); \
-			console.log(process.argv[3], Object.values(r.categories).map(c => `$${c.id}=$${c.score}`).join(" ")); \
-			if (low.length) process.exit(1)' "$$PWD/$$report" $(LIGHTHOUSE_MIN_SCORE) "$$page $$preset"; \
+		echo "$$page $$preset $$(jq -r '[.categories[] | "\(.id)=\(.score)"] | join(" ")' "$$report")"; \
+		jq -e --argjson min $(LIGHTHOUSE_MIN_SCORE) 'all(.categories[]; .score >= $$min)' "$$report" > /dev/null; \
 	done; done
 
 clean: ## Remove build output
