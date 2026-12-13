@@ -52,8 +52,8 @@ pub struct FaqCopy {
 }
 
 pub const OFFER_TWINS: Twins = Twins {
-    en: "/vault/ai-agents-safety-review/",
-    fr: "/fr/vault/ai-agents-safety-review/",
+    en: "/",
+    fr: "/fr/",
 };
 
 impl OfferCopy {
@@ -66,7 +66,7 @@ impl OfferCopy {
 }
 
 static EN: OfferCopy = OfferCopy {
-    path: "/vault/ai-agents-safety-review/",
+    path: "/",
     meta_description: "An independent review of the AI agents your team already uses: what they can reach, what they can break, and how to fix it.",
     pitch: "An independent review of the AI agents your team already uses: what they can reach, what they can break, and how to fix it. From 3,000 € excl. VAT, one week, fully remote.",
     book_call: "Book a 30-min scoping call",
@@ -224,7 +224,7 @@ static EN: OfferCopy = OfferCopy {
 };
 
 static FR: OfferCopy = OfferCopy {
-    path: "/fr/vault/ai-agents-safety-review/",
+    path: "/fr/",
     meta_description: "Une revue indépendante des agents IA que votre équipe utilise déjà\u{a0}: ce qu'ils peuvent atteindre, ce qu'ils peuvent casser, et comment corriger.",
     pitch: "Une revue indépendante des agents IA que votre équipe utilise déjà\u{a0}: ce qu'ils peuvent atteindre, ce qu'ils peuvent casser, et comment corriger. À partir de 3\u{a0}000\u{a0}€ HT, une semaine, entièrement à distance.",
     book_call: "Réserver un appel de cadrage de 30\u{a0}min",

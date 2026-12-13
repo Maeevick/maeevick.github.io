@@ -256,6 +256,6 @@ mod tests {
         assert_eq!(page.matches("<h1").count(), 1);
         assert!(page.contains(r#"<time datetime="2026-12-06">6 December 2026</time>"#));
         assert!(page.contains(r#"href="/files/founder-checklist-v0.1.pdf""#));
-        assert!(page.contains(r#"href="/vault/ai-agents-safety-review/""#));
+        assert!(page.contains(r#"href="/" class="font-bold text-workshop""#));
     }
 }
