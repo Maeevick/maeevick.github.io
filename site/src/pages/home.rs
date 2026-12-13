@@ -29,3 +29,18 @@ pub fn HomePlaceholder(lang: Lang) -> impl IntoView {
         <SiteFooter lang />
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_french_home_leads_to_the_french_offer() {
+        let home = Owner::new().with(|| {
+            leptos_meta::provide_meta_context();
+            view! { <HomePlaceholder lang=Lang::Fr /> }.to_html()
+        });
+
+        assert!(home.contains(r#"href="/fr/vault/ai-agents-safety-review/""#));
+    }
+}
