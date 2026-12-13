@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 
-use crate::i18n::Lang;
+use crate::i18n::{Lang, Twins};
 use crate::links;
 
 struct LayoutCopy {
@@ -32,7 +32,7 @@ fn layout_copy(lang: Lang) -> &'static LayoutCopy {
 }
 
 #[component]
-pub fn SiteHeader(lang: Lang) -> impl IntoView {
+pub fn SiteHeader(lang: Lang, #[allow(unused_variables)] twins: Option<Twins>) -> impl IntoView {
     view! {
         <a
             href="#main"

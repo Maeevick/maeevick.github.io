@@ -12,3 +12,9 @@ impl Lang {
         }
     }
 }
+
+#[derive(Clone, Copy)]
+pub struct Twins {
+    pub en: &'static str,
+    pub fr: &'static str,
+}

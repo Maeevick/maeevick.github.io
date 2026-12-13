@@ -4,7 +4,7 @@ use leptos_meta::{Html, Link, Meta, Title};
 use crate::i18n::Lang;
 use crate::layout::{BookingLink, SiteFooter, SiteHeader};
 use crate::links;
-use crate::pages::offer_copy::{FaqCopy, OfferCopy, TierCopy};
+use crate::pages::offer_copy::{FaqCopy, OFFER_TWINS, OfferCopy, TierCopy};
 
 const SITE: &str = "https://www.maeevick.com";
 const PRIMARY_BUTTON: &str = "inline-flex min-h-12 items-center rounded-md bg-workshop px-5.5 font-bold text-bg no-underline hover:text-bg";
@@ -26,7 +26,7 @@ pub fn OfferPage(lang: Lang) -> impl IntoView {
         <Title text="maeevick.com - AI Agents Safety Review" />
         <Meta name="description" content=copy.meta_description />
         <Link rel="canonical" href=format!("{SITE}{}", copy.path) />
-        <SiteHeader lang />
+        <SiteHeader lang twins=Some(OFFER_TWINS) />
         <main id="main">
             <Hero lang copy />
             <SoundsFamiliar copy />
@@ -343,5 +343,19 @@ mod tests {
         let page = rendered_offer_page_in(Lang::Fr);
 
         assert!(page.contains("Prix HT · TVA non applicable, art. 293 B du CGI."));
+    }
+
+    #[test]
+    fn each_language_version_links_to_its_twin_marked_with_its_language() {
+        let english = rendered_offer_page_in(Lang::En);
+        let french = rendered_offer_page_in(Lang::Fr);
+
+        assert!(
+            english
+                .contains(r#"href="/fr/vault/ai-agents-safety-review/" hreflang="fr" lang="fr""#)
+        );
+        assert!(
+            french.contains(r#"href="/vault/ai-agents-safety-review/" hreflang="en" lang="en""#)
+        );
     }
 }
