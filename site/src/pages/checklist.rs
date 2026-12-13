@@ -248,4 +248,14 @@ mod tests {
         assert_eq!(page.matches(r#"type="checkbox""#).count(), 29);
         assert_eq!(page.matches("<label for=").count(), 29);
     }
+
+    #[test]
+    fn the_checklist_shows_its_version_and_date_and_links_its_pdf_and_the_offer() {
+        let page = rendered_checklist();
+
+        assert_eq!(page.matches("<h1").count(), 1);
+        assert!(page.contains(r#"<time datetime="2026-12-06">6 December 2026</time>"#));
+        assert!(page.contains(r#"href="/files/founder-checklist-v0.1.pdf""#));
+        assert!(page.contains(r#"href="/vault/ai-agents-safety-review/""#));
+    }
 }
