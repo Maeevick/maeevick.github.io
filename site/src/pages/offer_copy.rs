@@ -3,10 +3,6 @@ use crate::i18n::{Lang, Twins};
 pub struct OfferCopy {
     pub path: &'static str,
     pub meta_description: &'static str,
-    pub eyebrow: &'static str,
-    pub title_start: &'static str,
-    pub title_accent: &'static str,
-    pub lead: &'static str,
     pub pitch: &'static str,
     pub book_call: &'static str,
     pub get_checklist: &'static str,
@@ -72,10 +68,6 @@ impl OfferCopy {
 static EN: OfferCopy = OfferCopy {
     path: "/vault/ai-agents-safety-review/",
     meta_description: "An independent review of the AI agents your team already uses: what they can reach, what they can break, and how to fix it.",
-    eyebrow: "AI Agents Safety Review",
-    title_start: "AI in production. ",
-    title_accent: "Safely.",
-    lead: "Harnessing your AI agents - secure, reliable, efficient.",
     pitch: "An independent review of the AI agents your team already uses: what they can reach, what they can break, and how to fix it. From 3,000 € excl. VAT, one week, fully remote.",
     book_call: "Book a 30-min scoping call",
     get_checklist: "Get the free checklist",
@@ -234,10 +226,6 @@ static EN: OfferCopy = OfferCopy {
 static FR: OfferCopy = OfferCopy {
     path: "/fr/vault/ai-agents-safety-review/",
     meta_description: "Une revue indépendante des agents IA que votre équipe utilise déjà\u{a0}: ce qu'ils peuvent atteindre, ce qu'ils peuvent casser, et comment corriger.",
-    eyebrow: "AI Agents Safety Review",
-    title_start: "L'IA en production. ",
-    title_accent: "Sereinement.",
-    lead: "Maîtrisez vos agents IA - sécurisés, fiables, efficaces.",
     pitch: "Une revue indépendante des agents IA que votre équipe utilise déjà\u{a0}: ce qu'ils peuvent atteindre, ce qu'ils peuvent casser, et comment corriger. À partir de 3\u{a0}000\u{a0}€ HT, une semaine, entièrement à distance.",
     book_call: "Réserver un appel de cadrage de 30\u{a0}min",
     get_checklist: "Obtenir la checklist gratuite",

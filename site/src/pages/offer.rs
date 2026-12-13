@@ -46,11 +46,13 @@ pub fn OfferPage(lang: Lang) -> impl IntoView {
 fn Hero(lang: Lang, copy: &'static OfferCopy) -> impl IntoView {
     view! {
         <section aria-labelledby="hero-title" class="mx-auto flex max-w-page flex-col gap-5 px-6 pt-20 pb-18">
-            <p class="text-small font-bold tracking-[0.06em] text-workshop uppercase">{copy.eyebrow}</p>
-            <h1 id="hero-title" class="text-display font-bold tracking-[-0.01em]">
-                {copy.title_start} <span class="text-workshop">{copy.title_accent}</span>
-            </h1>
-            <p class="text-lead">{copy.lead}</p>
+            <div lang="en" class="contents">
+                <p class="text-small font-bold tracking-[0.06em] text-workshop uppercase">"AI Agents Safety Review"</p>
+                <h1 id="hero-title" class="text-display font-bold tracking-[-0.01em]">
+                    "AI in production. " <span class="text-workshop">"Safely."</span>
+                </h1>
+                <p class="text-lead">"Harnessing your AI agents - secure, reliable, efficient."</p>
+            </div>
             <p class="max-w-lead text-text-soft">{copy.pitch}</p>
             <div class="mt-2 flex flex-wrap gap-3">
                 <BookingLink lang class=PRIMARY_BUTTON>{copy.book_call}</BookingLink>
