@@ -36,9 +36,10 @@ fn layout_copy(lang: Lang) -> &'static LayoutCopy {
 }
 
 pub const SITE_URL: &str = "https://www.maeevick.com";
-const SOCIAL_IMAGE: &str = "https://www.maeevick.com/img/og.jpg";
+const SOCIAL_IMAGE: &str = "https://www.maeevick.com/img/og-image.png";
+const X_CARD_IMAGE: &str = "https://www.maeevick.com/img/twitter-card.png";
 const SOCIAL_IMAGE_ALT: &str =
-    "AI in production. Safely. Harnessing your AI agents - secure, reliable, efficient.";
+    "AI in production. Safely. - Aurel (Maeevick), Staff Engineer: full-stack, platform & security";
 
 #[component]
 pub fn SocialMeta(
@@ -63,6 +64,8 @@ pub fn SocialMeta(
         <Meta property="og:image:height" content="630" />
         <Meta property="og:image:alt" content=SOCIAL_IMAGE_ALT />
         <Meta name="twitter:card" content="summary_large_image" />
+        <Meta name="twitter:image" content=X_CARD_IMAGE />
+        <Meta name="twitter:image:alt" content=SOCIAL_IMAGE_ALT />
     }
 }
 
