@@ -43,8 +43,8 @@ Pages without an island ship no JavaScript. Every page works with JavaScript dis
 |---|---|
 | workflows, secrets, check, audit | actionlint and zizmor, gitleaks on the full history, the `make check` gate, cargo-deny and npm audit |
 | build | once: verified tools, `cargo leptos build`, static generation, then artefacts reused by every later stage |
-| scan, smoke | HTML validation, internal links, CycloneDX SBOM; pages answer 200 with no script, Lighthouse 99+ on mobile and desktop |
-| deliver, deploy, live | `main` only: build provenance attestation, GitHub Pages after a manual approval, then a smoke test of the live site |
+| scan, smoke | HTML validation, internal links, CycloneDX SBOM; pages answer 200 with no script and carry their social cards |
+| deliver, deploy, live | `main` only: build provenance attestation, GitHub Pages after a manual approval, then a smoke test and Lighthouse (0.95+, mobile and desktop) on the live site |
 
 Actions are pinned by commit SHA, tools by SHA-256, npm by lockfile; new versions wait 7 days before adoption (Dependabot keeps them current). Every stage is a `make` target, so it runs the same way locally.
 

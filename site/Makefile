@@ -16,7 +16,7 @@ export LEPTOS_TAILWIND_VERSION := v$(TAILWIND_VERSION)
 
 .DEFAULT_GOAL := help
 .PHONY: help dev build dist serve preview fmt fmt-check lint test lockfile check \
-	ci-rust ci-tools ci-node audit html links sbom smoke smoke-live lighthouse clean
+	ci-rust ci-tools ci-node audit html links sbom smoke smoke-live lighthouse lighthouse-live lighthouse-at clean
 
 help: ## List the targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-11s %s\n", $$1, $$2}'
@@ -108,15 +108,21 @@ smoke-live: ## Check the deployed site at LIVE_URL: its pages answer 200, an old
 	status="$$(curl -sS -o /dev/null -w '%{http_code}' "$(LIVE_URL)$(firstword $(GONE_PAGES))")"; \
 	[[ "$$status" == 404 ]] || { echo "expected 404, got $$status"; exit 1; }; echo "ok 404: $(firstword $(GONE_PAGES))"
 
-lighthouse: ## Fail when a page scores under LIGHTHOUSE_MIN_SCORE, mobile or desktop (needs ci-node, chrome and jq)
+lighthouse: ## Serve target/dist and audit it with lighthouse (needs ci-node, chrome and jq)
 	$(SITE) serve $(DIST) $(ADDRESS) & server=$$!; trap 'kill $$server' EXIT; \
 	curl -fsS -o /dev/null --retry 10 --retry-delay 1 --retry-connrefused "http://$(ADDRESS)/"; \
+	$(MAKE) --no-print-directory lighthouse-at BASE_URL="http://$(ADDRESS)"
+
+lighthouse-live: ## Audit the deployed site at LIVE_URL with lighthouse (needs ci-node, chrome and jq)
+	$(MAKE) --no-print-directory lighthouse-at BASE_URL="$(LIVE_URL)"
+
+lighthouse-at: ## Fail when a page at BASE_URL scores under LIGHTHOUSE_MIN_SCORE, mobile or desktop
 	mkdir -p target/lighthouse; \
 	for page in $(PAGES); do for preset in mobile desktop; do \
 		report="target/lighthouse/$$(tr '/' '_' <<< "$$page")-$$preset.json"; \
 		flags=(--quiet --output=json --output-path="$$report" --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless=new --no-sandbox"); \
 		[[ "$$preset" == desktop ]] && flags+=(--preset=desktop); \
-		ci/node_modules/.bin/lighthouse "http://$(ADDRESS)$$page" "$${flags[@]}"; \
+		ci/node_modules/.bin/lighthouse "$(BASE_URL)$$page" "$${flags[@]}"; \
 		echo "$$page $$preset $$(jq -r '[.categories[] | "\(.id)=\(.score)"] | join(" ")' "$$report")"; \
 		jq -e --argjson min $(LIGHTHOUSE_MIN_SCORE) 'all(.categories[]; .score >= $$min)' "$$report" > /dev/null; \
 	done; done
