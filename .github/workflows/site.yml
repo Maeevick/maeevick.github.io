@@ -137,7 +137,7 @@ jobs:
           if-no-files-found: error
 
   smoke:
-    name: smoke (pages, 404, no script, lighthouse)
+    name: smoke (pages, 404, no script, social cards)
     needs: build
     runs-on: ubuntu-24.04
     permissions:
@@ -155,15 +155,7 @@ jobs:
           name: site-server
           path: site/target/release
       - run: chmod +x site/target/release/site
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "26.14.0"
-      - run: make -C site ci-node smoke lighthouse
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: lighthouse-reports
-          path: site/target/lighthouse
+      - run: make -C site smoke
 
   deliver:
     name: deliver (attest provenance, package for pages)
@@ -204,7 +196,7 @@ jobs:
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   live:
-    name: live (smoke test the deployed site)
+    name: live (smoke test and lighthouse on the deployed site)
     needs: deploy
     runs-on: ubuntu-24.04
     permissions:
@@ -213,4 +205,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: make -C site smoke-live
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.14.0"
+      - run: make -C site smoke-live ci-node lighthouse-live
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: site/target/lighthouse
